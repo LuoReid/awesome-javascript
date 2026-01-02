@@ -3,11 +3,12 @@ import { Model } from './repository.model';
 import { Product } from './product.model';
 import { PaIteratorDirective } from './iterator.directive';
 import { PaCellColor } from './cellColor.directive';
+import { CurrencyPipe } from '@angular/common';
 
 @Component({
   selector: 'paProductTable',
   templateUrl: 'productTable.component.html',
-  imports: [PaIteratorDirective, PaCellColor],
+  imports: [PaIteratorDirective, PaCellColor, CurrencyPipe],
 })
 export class ProductTableComponent {
   @Input('model')
