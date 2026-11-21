@@ -22,7 +22,7 @@ module.exports = function (req, res, next) {
     return;
   } else if (requiresAuth(req.method, req.url)) {
     let token = req.headers['authorization'];
-    if (token && token.startsWith('Bearer<')) {
+    if (token && token.startsWith('Bearer ')) {
       token = token.substring(7);
       try {
         const decoded = jwt.verify(token, APPSECRET);
@@ -31,6 +31,7 @@ module.exports = function (req, res, next) {
         return;
       } catch (err) {
         res.status(401).json({ error: 'Invalid token' });
+        return;
       }
     }
     res.status(401).json({ error: 'Missing or invalid token' });

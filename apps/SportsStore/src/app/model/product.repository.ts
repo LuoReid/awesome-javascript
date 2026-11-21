@@ -1,13 +1,14 @@
 import { Injectable } from '@angular/core';
 import { Product } from './product.model';
 import { StaticDataSource } from './static.datasource';
+import { RestDataSource } from './rest.datasource';
 
 @Injectable()
 export class ProductRepository {
   private products: Product[] = [];
   private categories: string[] = [];
 
-  constructor(private readonly dataSource: StaticDataSource) {
+  constructor(private readonly dataSource: RestDataSource) {
     dataSource.getProducts().subscribe((data) => {
       this.products = data;
       this.categories = data
@@ -28,5 +29,23 @@ export class ProductRepository {
 
   getCategories(): string[] {
     return this.categories;
+  }
+  saveProduct(product: Product) {
+    if (product.id == null || product.id === 0) {
+      this.dataSource.saveProduct(product).subscribe((p) => this.products.push(p));
+    } else {
+      this.dataSource.updateProduct(product).subscribe((p) => {
+        const index = this.products.findIndex((p) => p.id === product.id);
+        this.products.splice(index, 1, product);
+      });
+    }
+  }
+  deleteProduct(id: number) {
+    this.dataSource.deleteProduct(id).subscribe((p) => {
+      const index = this.products.findIndex((p) => p.id === id);
+      if (index > -1) {
+        this.products.splice(index, 1);
+      }
+    });
   }
 }
