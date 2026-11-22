@@ -13,7 +13,7 @@ function requiresAuth(method, url) {
 module.exports = function (req, res, next) {
   if (req.url.endsWith('/login') && req.method == 'POST') {
     if (req.body.username === USERNAME && req.body.password === PASSWORD) {
-      const token = jwt.sign({ username: USERNAME, expriesIn: '1h' }, APPSECRET);
+      const token = jwt.sign({ username: USERNAME }, APPSECRET, { expiresIn: '1h' });
       res.json({ success: true, token });
     } else {
       res.status(401).json({ error: 'Invalid credentials' });

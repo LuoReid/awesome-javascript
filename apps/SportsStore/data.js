@@ -62,7 +62,7 @@ module.exports = function () {
         name: 'Bling-Bling King',
         category: 'Chess',
         price: 1200,
-        description: 'A ornate king piece for chess',
+        description: 'An ornate king piece for chess',
       },
     ],
     orders: [],
