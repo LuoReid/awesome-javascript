@@ -13,7 +13,7 @@ export class RestDataSource {
   baseUrl: string;
   auth_token: string | null = null;
 
-  constructor(private http: HttpClient) {
+  constructor(private readonly http: HttpClient) {
     this.baseUrl = `${PROTOCOL}://${location.hostname}:${PORT}/`;
   }
 
@@ -58,7 +58,7 @@ export class RestDataSource {
   private getOptions() {
     return {
       headers: new HttpHeaders({
-        Authorization: `Bearer<${this.auth_token}>`,
+        Authorization: `Bearer ${this.auth_token}`,
       }),
     };
   }
