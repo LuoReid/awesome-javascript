@@ -14,7 +14,8 @@ export class RestDataSource {
   auth_token: string | null = null;
 
   constructor(private readonly http: HttpClient) {
-    this.baseUrl = `${PROTOCOL}://${location.hostname}:${PORT}/`;
+    // this.baseUrl = `${PROTOCOL}://${location.hostname}:${PORT}/`;
+    this.baseUrl = `/api/`;
   }
 
   getProducts(): Observable<Product[]> {
