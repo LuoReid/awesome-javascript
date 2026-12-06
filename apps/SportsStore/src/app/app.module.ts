@@ -9,6 +9,7 @@ import { RouterModule } from '@angular/router';
 import { StoreFirstGuard } from './storeFirst.guard';
 import { ServiceWorkerModule } from '@angular/service-worker';
 @NgModule({
+  declarations: [AppComponent],
   imports: [
     BrowserModule,
     StoreModule,
@@ -32,7 +33,6 @@ import { ServiceWorkerModule } from '@angular/service-worker';
     }),
   ],
   providers: [StoreFirstGuard],
-  declarations: [AppComponent],
   exports: [AppComponent],
   bootstrap: [AppComponent],
 })
