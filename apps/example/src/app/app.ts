@@ -11,4 +11,7 @@ export class App {
   protected readonly title = signal('example');
   title1 = 'example';
   model: Model = new Model();
+  getClasses(): string {
+    return this.model.getProducts().length == 5 ? 'bg-success' : 'bg-warning';
+  }
 }

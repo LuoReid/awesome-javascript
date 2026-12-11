@@ -4,9 +4,12 @@ import { Model } from './repository.model';
 @Component({
   selector: 'app',
   imports: [],
-  templateUrl: './app.html',
+  template: '<div [class]="getClasses()">Hello, World!</div>',
   styleUrl: './app.css',
 })
 export class ProductComponent {
   model: Model = new Model();
+  getClasses(): string {
+    return this.model.getProducts().length == 5 ? 'bg-success' : 'bg-warning';
+  }
 }
