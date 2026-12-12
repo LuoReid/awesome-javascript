@@ -1,0 +1,145 @@
+<div class="text-white m-2">
+  <div class="bg-info p-2">There are {{ getProductCount() }} products.</div>
+</div>
+<table class="table table-sm table-bordered mt-1 text-dark">
+  <tr class="text-dark">
+    <th></th>
+    <th>Name</th>
+    <th>Category</th>
+    <th>Price</th>
+  </tr>
+  <tr
+    *ngFor="
+      let p of model.getProducts();
+      let i = index;
+      let odd = odd;
+      let first = first;
+      let last = last;
+      trackBy: getKey
+    "
+    class="text-white"
+    [class.bg-primary]="odd"
+    [class.bg-info]="!odd"
+    [class.bg-warning]="first || last"
+  >
+    <td>{{ i + 1 }}</td>
+    <td>{{ p.name }}</td>
+    <td>{{ p.category }}</td>
+    <td *ngIf="!last">{{ p.price }}</td>
+  </tr>
+  <ng-template
+    ngFor
+    let-p
+    [ngForOf]="getProducts()"
+    let-i="index"
+    let-odd="odd"
+    [ngTrackBy]="getKey"
+  >
+    <tr class="text-white" [class.bg-primary]="odd" [class.bg-info]="!odd">
+      <td>{{ i + 1 }}</td>
+      <td>{{ p.name }}</td>
+      <td>{{ p.category }}</td>
+      <td>{{ p.price }} ---Rounded:{{ getProductPrice(p.id) }}</td>
+    </tr>
+  </ng-template>
+</table>
+<ng-template #titleTemplate let-text="title">
+  <h4 class="p-2 bg-success text-white">{{ text }}---------Repeated Content</h4>
+</ng-template>
+<button class="btn btn-primary m-2" (click)="removeFirstProduct()">Remove first product</button>
+<button class="btn btn-primary m-2" (click)="swapProduct()">Swap Product</button>
+<ng-template
+  [ngTemplateOutlet]="titleTemplate"
+  [ngTemplateOutletContext]="{ title: 'Begin' }"
+></ng-template>
+<div *ngIf="getProductCount() > 4" class="bg-info p-2 mt-1">There are more than 4 products.</div>
+<div *ngIf="getProductByPosition(0).name != 'Kayak'" class="bg-info p-2 mt-1">
+  The first product isn't a Kayak.
+</div>
+<div class="bg-info p-w mt-1" [ngSwitch]="getProductCount()">
+  <div *ngSwitchCase="0" class="bg-danger p-2">There are no products.</div>
+  <div *ngSwitchCase="1" class="bg-warning p-2">There is one product.</div>
+  <div *ngSwitchCase="2" class="bg-info p-2">There are two products.</div>
+  <div *ngSwitchDefault class="bg-success p-2">There are many products.</div>
+</div>
+<div class="bg-info p-w mt-1" [ngSwitch]="getProduct(1)?.name">
+  <div *ngSwitchCase="targetName" class="bg-danger p-2">Kayak</div>
+  <div *ngSwitchCase="'Lifejacket'" class="bg-warning p-2">Lifejacket</div>
+  <div *ngSwitchCase="2" class="bg-info p-2">There are two products.</div>
+  <div *ngSwitchDefault class="bg-success p-2">Other Product.</div>
+</div>
+<div class="bg-info p-2">Counter:{{ counter }}</div>
+<div class="bg-info p-2 text-white">Next Product:{{ nextProduct.name }}</div>
+<div class="bg-info p-2">The rounded price is {{ getProductPrice(1) }}</div>
+<ng-template
+  [ngTemplateOutlet]="titleTemplate"
+  [ngTemplateOutletContext]="{ title: 'End' }"
+></ng-template>
+
+<div [class]="'text-white m-2 p-2 ' + getClasses()">Hello, World!</div>
+<div ngClass="'text-white m-2 p-2 ' + getClasses()">Hello, World!</div>
+<div
+  [class]="'text-white m-2 p-2 ' + getClasses()"
+  [textContent]="'Name: ' + (model.getProduct(1)?.name || 'None')"
+></div>
+<div class="form-group m-2">
+  <label for="">Name:</label>
+  <input
+    type="text"
+    class="form-control"
+    name="username"
+    [value]="model.getProduct(1)?.name || 'None'"
+    required
+  />
+</div>
+<div class="bg-info text-white m-2 p-2">
+  There are {{ model.getProducts().length }} products in the model.
+</div>
+<div class="text-white m-2">
+  <div [class]="getClassesByKey(1)">
+    The <span [style.fontSize]="fontSizeWithUnits">first</span> product is
+    {{ model.getProduct(1)?.name || 'None' }} and its price is
+    {{ model.getProduct(1)?.price || 'None' }}.
+  </div>
+  <div
+    class="p-2"
+    [class.bg-success]="model.getProduct(2)?.price! < 50"
+    [class.bg-info]="model.getProduct(2)?.price! >= 50"
+  >
+    The <span [style.fontSize.px]="fontSizeWithoutUnits">second</span> product is
+    {{ model.getProduct(2)?.name || 'None' }} and its price is
+    {{ model.getProduct(2)?.price || 'None' }}.
+  </div>
+  <div [class]="getClassMap(3)">
+    The <span [style]="getStyles(3)">third</span> product is
+    {{ model.getProduct(3)?.name || 'None' }} and its price is
+    {{ model.getProduct(3)?.price || 'None' }}.
+  </div>
+  <div [class]="getClassMap(4)">
+    The <span [style]="getStyles(4)">fourth</span> product is
+    {{ model.getProduct(4)?.name || 'None' }} and its price is
+    {{ model.getProduct(4)?.price || 'None' }}.
+  </div>
+  <div [class]="getClassesByPosition(0)">
+    The first product is
+    {{ model.getProduct(0)?.name || 'None' }} and its price is
+    {{ model.getProduct(0)?.price || 'None' }}.
+  </div>
+  <div [class]="getClassesByPosition(1)">
+    The second product is
+    {{ model.getProduct(1)?.name || 'None' }} and its price is
+    {{ model.getProduct(1)?.price || 'None' }}.
+  </div>
+</div>
+<table class="table table-sm table-bordered table-striped mt-2">
+  <tr>
+    <th>1</th>
+    <th>2</th>
+    <th>3</th>
+    <th>4</th>
+    <th>5</th>
+  </tr>
+  <tr>
+    <td [attr.colspan]="model.getProducts().length">{{ model.getProduct(1)?.name || 'None' }}</td>
+  </tr>
+</table>

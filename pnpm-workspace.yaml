@@ -1,2 +1,4 @@
 packages:
-  - 'react'
+  - "react"
+  - "apps/SportsStore"
+  - "apps/example"
