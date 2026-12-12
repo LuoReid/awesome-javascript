@@ -35,6 +35,13 @@ export class Model {
     }
   }
 
+  swapProduct() {
+    let p = this.products.shift();
+    if (p) {
+      this.products.push(new Product(p.id, p.name, p.category, p.price));
+    }
+  }
+
   private generateId(): number {
     let candidate = 100;
     while (this.getProduct(candidate) !== undefined) {

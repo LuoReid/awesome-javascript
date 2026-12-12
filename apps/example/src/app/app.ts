@@ -1,10 +1,11 @@
 import { ApplicationRef, Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { Model } from './repository.model';
 import { Product } from './product.model';
 // debugger;
 @Component({
   selector: 'app',
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -16,6 +17,7 @@ export class App {
     (<any>window).appRef = ref;
     (<any>window).model = this.model;
   }
+
   getProductByPosition(pos: number): Product {
     return this.model.getProducts()[pos];
   }
@@ -48,5 +50,35 @@ export class App {
       'margin.px': 100,
       color: p?.price! < 50 ? 'green' : 'red',
     };
+  }
+
+  getProduct(key: number): Product {
+    return this.model.getProduct(key);
+  }
+  getProducts(): Product[] {
+    return this.model.getProducts();
+  }
+  getProductCount(): number {
+    console.log('getProductCount called');
+    return this.model.getProducts().length;
+  }
+  targetName: string = 'Kayak';
+  removeFirstProduct(): void {
+    this.model.getProducts().shift();
+  }
+  swapProduct(): void {
+    this.model.swapProduct();
+  }
+  getKey(index: number, product: Product): number {
+    return product.id!;
+  }
+  counter: number = 1;
+  get nextProduct(): Product {
+    // return this.model.getProducts().shift()!;
+    return this.model.getProduct(this.counter++);
+  }
+  getProductPrice(id: number): number | undefined {
+    const price = this.model.getProduct(id)?.price;
+    return price === undefined ? undefined : Math.floor(price);
   }
 }
