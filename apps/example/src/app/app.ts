@@ -2,10 +2,11 @@ import { ApplicationRef, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Model } from './repository.model';
 import { Product } from './product.model';
+import { FormsModule } from '@angular/forms';
 // debugger;
 @Component({
   selector: 'app',
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -16,6 +17,22 @@ export class App {
   constructor(ref: ApplicationRef) {
     (<any>window).appRef = ref;
     (<any>window).model = this.model;
+  }
+
+  getProduct(key: number): Product {
+    return this.model.getProduct(key);
+  }
+  getProducts(): Product[] {
+    return this.model.getProducts();
+  }
+  selectedProduct: string | undefined = undefined;
+  getSelected(p: Product): boolean {
+    return this.selectedProduct === p.name;
+  }
+
+  getProductCount(): number {
+    console.log('getProductCount called');
+    return this.model.getProducts().length;
   }
 
   getProductByPosition(pos: number): Product {
@@ -52,16 +69,6 @@ export class App {
     };
   }
 
-  getProduct(key: number): Product {
-    return this.model.getProduct(key);
-  }
-  getProducts(): Product[] {
-    return this.model.getProducts();
-  }
-  getProductCount(): number {
-    console.log('getProductCount called');
-    return this.model.getProducts().length;
-  }
   targetName: string = 'Kayak';
   removeFirstProduct(): void {
     this.model.getProducts().shift();
@@ -73,11 +80,19 @@ export class App {
     return product.id!;
   }
   counter: number = 1;
-  get nextProduct(): Product {
-    // return this.model.getProducts().shift()!;
-    return this.model.getProduct(this.counter++);
+  get nextProduct(): Product | undefined {
+    return this.model.getProducts()[this.counter - 1];
   }
-  getProductPrice(id: number): number | undefined {
+  showNextProduct(): void {
+    const productCount = this.model.getProducts().length;
+    if (productCount > 0) {
+      this.counter = (this.counter % productCount) + 1;
+    }
+  }
+  getProductPrice(id: number | undefined): number | undefined {
+    if (id === undefined) {
+      return undefined;
+    }
     const price = this.model.getProduct(id)?.price;
     return price === undefined ? undefined : Math.floor(price);
   }

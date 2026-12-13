@@ -23,3 +23,7 @@ https://www.rfc-editor.org/info/rfc7519/
 C10
 https://v17.angular.io/guide/service-worker-intro
 https://v17.angular.io/guide/ssr
+*ngIf,*ngFor - 微指令
+C14
+developer.mozilla.org/en-US/docs/events
+caniuse.com
