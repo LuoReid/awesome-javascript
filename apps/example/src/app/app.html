@@ -113,6 +113,61 @@
       Create
     </button>
   </form>
+  <form class="m-2" novalidate [formGroup]="formGroup" (ngSubmit)="submitForm1()">
+    <div class="bg-danger text-white p-2 mb-2" *ngIf="formSubmitted && formGroup.invalid">
+      There are problems with the form
+      <ul>
+        <li *ngFor="let err of formGroup.getFormValidationMessages()">{{ err }}</li>
+      </ul>
+    </div>
+    <div class="form-group">
+      <label>Name</label>
+      <input type="text" name="name" class="form-control" formControlName="name" />
+      <ul
+        class="text-danger list-unstyled"
+        *ngIf="
+          (formSubmitted || formGroup.controls['name'].dirty) && formGroup.controls['name'].invalid
+        "
+      >
+        <li *ngFor="let err of formGroup.getValidationMessages('name')">{{ err }}</li>
+      </ul>
+    </div>
+    <div class="form-group">
+      <label>Category</label>
+      <input type="text" name="category" class="form-control" formControlName="category" />
+      <ul
+        class="text-danger list-unstyled"
+        *ngIf="
+          (formSubmitted || formGroup.controls['category'].dirty) &&
+          formGroup.controls['category'].invalid
+        "
+      >
+        <li *ngFor="let err of formGroup.getValidationMessages('category')">{{ err }}</li>
+      </ul>
+    </div>
+    <div class="form-group">
+      <label>Price</label>
+      <input type="number" name="price" class="form-control" formControlName="price" />
+
+      <ul
+        class="text-danger list-unstyled"
+        *ngIf="
+          (formSubmitted || formGroup.controls['price'].dirty) &&
+          formGroup.controls['price'].invalid
+        "
+      >
+        <li *ngFor="let err of formGroup.getValidationMessages('price')">{{ err }}</li>
+      </ul>
+    </div>
+    <button
+      class="btn btn-primary m-2"
+      type="submit"
+      [disabled]="formSubmitted && formGroup.invalid"
+      [class.btn-secondary]="formSubmitted && formGroup.invalid"
+    >
+      Create
+    </button>
+  </form>
 
   <ng-template #titleTemplate let-text="title">
     <h4 class="p-2 bg-success text-white">{{ text }}---------Repeated Content</h4>

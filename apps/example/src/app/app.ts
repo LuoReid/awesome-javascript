@@ -2,11 +2,18 @@ import { ApplicationRef, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Model } from './repository.model';
 import { Product } from './product.model';
-import { FormsModule, NgForm } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  NgForm,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 // debugger;
 @Component({
   selector: 'app',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -14,10 +21,7 @@ export class App {
   protected readonly title = signal('example');
   title1 = 'example';
   model: Model = new Model();
-  constructor(ref: ApplicationRef) {
-    (<any>window).appRef = ref;
-    (<any>window).model = this.model;
-  }
+  formGroup: ProductFormGroup = new ProductFormGroup();
 
   getProduct(key: number): Product {
     return this.model.getProduct(key);
@@ -60,11 +64,26 @@ export class App {
   }
   formSubmitted: boolean = false;
   submitForm(form: NgForm) {
+    (Object.keys(this.formGroup.controls) as (keyof Product)[]).forEach((key) => {
+      this.newProduct[key] = this.formGroup.controls[key].value;
+    });
     this.formSubmitted = true;
     if (form.valid) {
       this.addProduct(this.newProduct);
       this.newProduct = new Product();
       form.resetForm();
+      this.formSubmitted = false;
+    }
+  }
+  submitForm1() {
+    (Object.keys(this.formGroup.controls) as (keyof Product)[]).forEach((key) => {
+      this.newProduct[key] = this.formGroup.controls[key].value;
+    });
+    this.formSubmitted = true;
+    if (this.formGroup.valid) {
+      this.addProduct(this.newProduct);
+      this.newProduct = new Product();
+      this.formGroup.reset();
       this.formSubmitted = false;
     }
   }
@@ -141,5 +160,81 @@ export class App {
     }
     const price = this.model.getProduct(id)?.price;
     return price === undefined ? undefined : Math.floor(price);
+  }
+}
+export class ProductFormControl extends FormControl {
+  label: string;
+  modelProperty: string = '';
+  constructor(label: string, property: string, value: any, validator: any) {
+    super(value, validator);
+
+    this.label = label;
+    this.modelProperty = property;
+  }
+
+  getValidationMessage() {
+    let messages: string[] = [];
+    if (this.errors) {
+      for (let errorName in this.errors) {
+        switch (errorName) {
+          case 'required':
+            messages.push(`You must enter a ${this.label}`);
+            break;
+          case 'minlength':
+            messages.push(
+              `A ${this.label} must be at least ${this.errors['minlength'].requiredLength}`,
+            );
+            break;
+          case 'maxlength':
+            messages.push(
+              `A ${this.label} must be at most ${this.errors['maxlength'].requiredLength}`,
+            );
+            break;
+          case 'pattern':
+            messages.push(`The ${this.label} contains illegal characters`);
+            break;
+        }
+      }
+    }
+    return messages;
+  }
+}
+export class ProductFormGroup extends FormGroup {
+  constructor() {
+    super({
+      name: new ProductFormControl('Name', 'name', '', Validators.required),
+      category: new ProductFormControl(
+        'Category',
+        'category',
+        '',
+        Validators.compose([
+          Validators.required,
+          Validators.minLength(3),
+          Validators.maxLength(9),
+          Validators.pattern('^[a-zA-Z ]+$'),
+        ]),
+      ),
+      price: new ProductFormControl(
+        'Price',
+        'price',
+        0,
+        Validators.compose([Validators.required, Validators.pattern('^[0-9\.]+$')]),
+      ),
+    });
+  }
+
+  get productControls(): ProductFormControl[] {
+    return Object.keys(this.controls).map((key) => this.controls[key] as ProductFormControl);
+  }
+  getValidationMessages(name: string): string[] {
+    const control = this.controls[name] as ProductFormControl;
+    return control.getValidationMessage();
+  }
+  getFormValidationMessages(): string[] {
+    let messages: string[] = [];
+    Object.keys(this.controls).forEach((k) => {
+      this.getValidationMessages(k).forEach((m) => messages.push(m));
+    });
+    return messages;
   }
 }
