@@ -29,6 +29,13 @@ export class App {
   getSelected(p: Product): boolean {
     return this.selectedProduct === p.name;
   }
+  newProduct: Product = new Product();
+  get jsonProduct(): string {
+    return JSON.stringify(this.newProduct);
+  }
+  addProduct(p: Product): void {
+    console.log('New Product:', this.jsonProduct);
+  }
 
   getProductCount(): number {
     console.log('getProductCount called');
