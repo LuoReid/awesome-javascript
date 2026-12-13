@@ -120,19 +120,27 @@
         <li *ngFor="let err of formGroup.getFormValidationMessages()">{{ err }}</li>
       </ul>
     </div>
-    <div class="form-group">
-      <label>Name</label>
-      <input type="text" name="name" class="form-control" formControlName="name" />
+    <div class="form-group" *ngFor="let control of formGroup.productControls">
+      <label>{{ control.label }}</label>
+      <input
+        type="text"
+        name="{{ control.modelProperty }}"
+        class="form-control"
+        formControlName="{{ control.modelProperty }}"
+      />
       <ul
         class="text-danger list-unstyled"
         *ngIf="
-          (formSubmitted || formGroup.controls['name'].dirty) && formGroup.controls['name'].invalid
+          (formSubmitted || formGroup.controls[control.modelProperty].dirty) &&
+          formGroup.controls[control.modelProperty].invalid
         "
       >
-        <li *ngFor="let err of formGroup.getValidationMessages('name')">{{ err }}</li>
+        <li *ngFor="let err of formGroup.getValidationMessages(control.modelProperty)">
+          {{ err }}
+        </li>
       </ul>
     </div>
-    <div class="form-group">
+    <!-- <div class="form-group">
       <label>Category</label>
       <input type="text" name="category" class="form-control" formControlName="category" />
       <ul
@@ -158,7 +166,7 @@
       >
         <li *ngFor="let err of formGroup.getValidationMessages('price')">{{ err }}</li>
       </ul>
-    </div>
+    </div> -->
     <button
       class="btn btn-primary m-2"
       type="submit"
