@@ -46,7 +46,13 @@
   </ng-template> -->
   </table>
   <div class="bg-info text-white mb-2 p-2">Model Data:{{ jsonProduct }}</div>
-  <form novalidate (ngSubmit)="addProduct(newProduct)">
+  <form novalidate #form="ngForm" (ngSubmit)="submitForm(form)">
+    <div class="bg-danger text-white p-2 mb-2" *ngIf="formSubmitted && !form.valid">
+      There are problems with the form. Please correct the errors before submitting.
+      <ul>
+        <li *ngFor="let msg of getFormValidationMessages(form)">{{ msg }}</li>
+      </ul>
+    </div>
     <div class="form-group">
       <label> Name</label>
       <input
@@ -69,13 +75,43 @@
     </div>
     <div class="form-group">
       <label> Category</label>
-      <input type="text" name="category" class="form-control" [(ngModel)]="newProduct.category" />
+      <input
+        type="text"
+        name="category"
+        class="form-control"
+        [(ngModel)]="newProduct.category"
+        required
+        minlength="3"
+        pattern="^[a-zA-Z ]+$"
+        #category="ngModel"
+      />
+      <ul class="text-danger list-unstyled" *ngIf="category.dirty && category.invalid">
+        <li *ngFor="let err of getValidationMessages(category)">{{ err }}</li>
+      </ul>
     </div>
     <div class="form-group">
       <label> Price</label>
-      <input type="number" name="price" class="form-control" [(ngModel)]="newProduct.price" />
+      <input
+        type="number"
+        name="price"
+        class="form-control"
+        [(ngModel)]="newProduct.price"
+        required
+        pattern="^[0-9\.]+$"
+        #price="ngModel"
+      />
+      <ul class="text-danger list-unstyled" *ngIf="price.dirty && price.invalid">
+        <li *ngFor="let err of getValidationMessages(price)">{{ err }}</li>
+      </ul>
     </div>
-    <button class="btn btn-primary m-2" (click)="addProduct(newProduct)">Create</button>
+    <button
+      class="btn btn-primary m-2"
+      type="submit"
+      [disabled]="formSubmitted && form.invalid"
+      [class.btn-secondary]="formSubmitted && form.invalid"
+    >
+      Create
+    </button>
   </form>
 
   <ng-template #titleTemplate let-text="title">
