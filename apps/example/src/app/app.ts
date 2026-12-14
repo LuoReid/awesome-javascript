@@ -10,6 +10,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
+import { LimitValidator } from './limit.validator';
 // debugger;
 @Component({
   selector: 'app',
@@ -193,6 +194,11 @@ export class ProductFormControl extends FormControl {
           case 'pattern':
             messages.push(`The ${this.label} contains illegal characters`);
             break;
+          case 'limit':
+            messages.push(
+              `The ${this.label} cannot be more than ${this.errors['limit'].limit}, actual: ${this.errors['limit'].actual}`,
+            );
+            break;
         }
       }
     }
@@ -218,7 +224,11 @@ export class ProductFormGroup extends FormGroup {
         'Price',
         'price',
         0,
-        Validators.compose([Validators.required, Validators.pattern('^[0-9\.]+$')]),
+        Validators.compose([
+          Validators.required,
+          LimitValidator.Limit(100),
+          Validators.pattern('^[0-9\.]+$'),
+        ]),
       ),
     });
   }
