@@ -27,3 +27,6 @@ https://v17.angular.io/guide/ssr
 C14
 developer.mozilla.org/en-US/docs/events
 caniuse.com
+C15
+属性指令attribute directive
+结构型指令structural directive

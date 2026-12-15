@@ -19,15 +19,16 @@
         let last = last;
         trackBy: getKey
       "
-      class="text-white"
+      pa-attr
+    >
+      <!-- class="text-white"
       [class.bg-primary]="odd"
       [class.bg-info]="!odd"
-      [class.bg-warning]="getSelected(p)"
-    >
+      [class.bg-warning]="getSelected(p)" -->
       <td (mouseover)="selectedProduct = p.name">{{ i + 1 }}</td>
       <td>{{ p.name }}</td>
-      <td>{{ p.category }}</td>
-      <td *ngIf="!last">{{ p.price }}</td>
+      <td pa-attr="bg-warning">{{ p.category }}</td>
+      <td pa-attr="bg-info" *ngIf="!last">{{ p.price }}</td>
     </tr>
     <!-- <ng-template
     ngFor
@@ -113,6 +114,7 @@
       Create
     </button>
   </form>
+
   <form class="m-2" novalidate [formGroup]="formGroup" (ngSubmit)="submitForm1()">
     <div class="bg-danger text-white p-2 mb-2" *ngIf="formSubmitted && formGroup.invalid">
       There are problems with the form

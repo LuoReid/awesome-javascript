@@ -11,10 +11,11 @@ import {
   Validators,
 } from '@angular/forms';
 import { LimitValidator } from './limit.validator';
+import { PaAttrDirective } from './attr.directive';
 // debugger;
 @Component({
   selector: 'app',
-  imports: [CommonModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, PaAttrDirective],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -39,7 +40,7 @@ export class App {
     return JSON.stringify(this.newProduct);
   }
   addProduct(p: Product): void {
-    console.log('New Product:', this.jsonProduct);
+    this.model.saveProduct(p);
   }
   getValidationMessages(state: any, thingName?: string): string[] {
     let thing: string = state.path || thingName;
