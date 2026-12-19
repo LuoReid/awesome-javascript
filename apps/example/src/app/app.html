@@ -19,7 +19,7 @@
         let last = last;
         trackBy: getKey
       "
-      pa-attr
+      [pa-attr]="getProducts().length < 6 ? 'bg-success' : 'bg-warning'"
     >
       <!-- class="text-white"
       [class.bg-primary]="odd"
@@ -27,8 +27,8 @@
       [class.bg-warning]="getSelected(p)" -->
       <td (mouseover)="selectedProduct = p.name">{{ i + 1 }}</td>
       <td>{{ p.name }}</td>
-      <td pa-attr="bg-warning">{{ p.category }}</td>
-      <td pa-attr="bg-info" *ngIf="!last">{{ p.price }}</td>
+      <td [pa-attr]="p.category == 'Soccer' ? 'bg-info' : null">{{ p.category }}</td>
+      <td [pa-attr]="'bg-info'">{{ p.price }}</td>
     </tr>
     <!-- <ng-template
     ngFor
@@ -47,6 +47,70 @@
   </ng-template> -->
   </table>
   <div class="bg-info text-white mb-2 p-2">Model Data:{{ jsonProduct }}</div>
+
+  <form class="m-2" novalidate [formGroup]="formGroup" (ngSubmit)="submitForm1()">
+    <div class="bg-danger text-white p-2 mb-2" *ngIf="formSubmitted && formGroup.invalid">
+      There are problems with the form
+      <ul>
+        <li *ngFor="let err of formGroup.getFormValidationMessages()">{{ err }}</li>
+      </ul>
+    </div>
+    <div class="form-group" *ngFor="let control of formGroup.productControls">
+      <label>{{ control.label }}</label>
+      <input
+        type="text"
+        name="{{ control.modelProperty }}"
+        class="form-control"
+        formControlName="{{ control.modelProperty }}"
+      />
+      <ul
+        class="text-danger list-unstyled"
+        *ngIf="
+          (formSubmitted || formGroup.controls[control.modelProperty].dirty) &&
+          formGroup.controls[control.modelProperty].invalid
+        "
+      >
+        <li *ngFor="let err of formGroup.getValidationMessages(control.modelProperty)">
+          {{ err }}
+        </li>
+      </ul>
+    </div>
+    <!-- <div class="form-group">
+      <label>Category</label>
+      <input type="text" name="category" class="form-control" formControlName="category" />
+      <ul
+        class="text-danger list-unstyled"
+        *ngIf="
+          (formSubmitted || formGroup.controls['category'].dirty) &&
+          formGroup.controls['category'].invalid
+        "
+      >
+        <li *ngFor="let err of formGroup.getValidationMessages('category')">{{ err }}</li>
+      </ul>
+    </div>
+    <div class="form-group">
+      <label>Price</label>
+      <input type="number" name="price" class="form-control" formControlName="price" />
+
+      <ul
+        class="text-danger list-unstyled"
+        *ngIf="
+          (formSubmitted || formGroup.controls['price'].dirty) &&
+          formGroup.controls['price'].invalid
+        "
+      >
+        <li *ngFor="let err of formGroup.getValidationMessages('price')">{{ err }}</li>
+      </ul>
+    </div> -->
+    <button
+      class="btn btn-primary m-2"
+      type="submit"
+      [disabled]="formSubmitted && formGroup.invalid"
+      [class.btn-secondary]="formSubmitted && formGroup.invalid"
+    >
+      Create
+    </button>
+  </form>
   <form novalidate #form="ngForm" (ngSubmit)="submitForm(form)">
     <div class="bg-danger text-white p-2 mb-2" *ngIf="formSubmitted && !form.valid">
       There are problems with the form. Please correct the errors before submitting.
@@ -110,70 +174,6 @@
       type="submit"
       [disabled]="formSubmitted && form.invalid"
       [class.btn-secondary]="formSubmitted && form.invalid"
-    >
-      Create
-    </button>
-  </form>
-
-  <form class="m-2" novalidate [formGroup]="formGroup" (ngSubmit)="submitForm1()">
-    <div class="bg-danger text-white p-2 mb-2" *ngIf="formSubmitted && formGroup.invalid">
-      There are problems with the form
-      <ul>
-        <li *ngFor="let err of formGroup.getFormValidationMessages()">{{ err }}</li>
-      </ul>
-    </div>
-    <div class="form-group" *ngFor="let control of formGroup.productControls">
-      <label>{{ control.label }}</label>
-      <input
-        type="text"
-        name="{{ control.modelProperty }}"
-        class="form-control"
-        formControlName="{{ control.modelProperty }}"
-      />
-      <ul
-        class="text-danger list-unstyled"
-        *ngIf="
-          (formSubmitted || formGroup.controls[control.modelProperty].dirty) &&
-          formGroup.controls[control.modelProperty].invalid
-        "
-      >
-        <li *ngFor="let err of formGroup.getValidationMessages(control.modelProperty)">
-          {{ err }}
-        </li>
-      </ul>
-    </div>
-    <!-- <div class="form-group">
-      <label>Category</label>
-      <input type="text" name="category" class="form-control" formControlName="category" />
-      <ul
-        class="text-danger list-unstyled"
-        *ngIf="
-          (formSubmitted || formGroup.controls['category'].dirty) &&
-          formGroup.controls['category'].invalid
-        "
-      >
-        <li *ngFor="let err of formGroup.getValidationMessages('category')">{{ err }}</li>
-      </ul>
-    </div>
-    <div class="form-group">
-      <label>Price</label>
-      <input type="number" name="price" class="form-control" formControlName="price" />
-
-      <ul
-        class="text-danger list-unstyled"
-        *ngIf="
-          (formSubmitted || formGroup.controls['price'].dirty) &&
-          formGroup.controls['price'].invalid
-        "
-      >
-        <li *ngFor="let err of formGroup.getValidationMessages('price')">{{ err }}</li>
-      </ul>
-    </div> -->
-    <button
-      class="btn btn-primary m-2"
-      type="submit"
-      [disabled]="formSubmitted && formGroup.invalid"
-      [class.btn-secondary]="formSubmitted && formGroup.invalid"
     >
       Create
     </button>
