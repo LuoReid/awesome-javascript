@@ -14,6 +14,7 @@ import { LimitValidator } from './limit.validator';
 import { PaAttrDirective } from './attr.directive';
 import { PaModel } from './twoway.directive';
 import { PaStructureDirective } from './structure.directive';
+import { PaIteratorDirective } from './iterator.directive';
 // debugger;
 @Component({
   selector: 'app',
@@ -24,6 +25,7 @@ import { PaStructureDirective } from './structure.directive';
     PaAttrDirective,
     PaModel,
     PaStructureDirective,
+    PaIteratorDirective,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
