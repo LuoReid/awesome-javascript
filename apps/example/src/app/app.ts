@@ -13,10 +13,18 @@ import {
 import { LimitValidator } from './limit.validator';
 import { PaAttrDirective } from './attr.directive';
 import { PaModel } from './twoway.directive';
+import { PaStructureDirective } from './structure.directive';
 // debugger;
 @Component({
   selector: 'app',
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, PaAttrDirective, PaModel],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    PaAttrDirective,
+    PaModel,
+    PaStructureDirective,
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -25,6 +33,7 @@ export class App {
   title1 = 'example';
   model: Model = new Model();
   formGroup: ProductFormGroup = new ProductFormGroup();
+  showTable: boolean = false;
 
   getProduct(key: number): Product {
     return this.model.getProduct(key);
