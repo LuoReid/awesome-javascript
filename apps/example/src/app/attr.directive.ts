@@ -3,6 +3,8 @@ import {
   Directive,
   ElementRef,
   EventEmitter,
+  HostBinding,
+  HostListener,
   Input,
   Output,
   SimpleChange,
@@ -23,11 +25,19 @@ export class PaAttrDirective {
     });
   }
   @Input('pa-attr')
+  @HostBinding('class')
   bgClass?: string | null;
   @Input('pa-product')
   product: Product | undefined;
   @Output('pa-category')
   click = new EventEmitter<string>();
+
+  @HostListener('click')
+  triggerCustomEvent() {
+    if (this.product != null) {
+      this.click.emit(this.product.category);
+    }
+  }
 
   ngOnChanges(changes: { [property: string]: SimpleChange }) {
     let change = changes['bgClass'];
