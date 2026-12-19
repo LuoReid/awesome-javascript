@@ -113,6 +113,15 @@
       Create
     </button>
   </form>
+
+  <div class="form-group bg-info text-white p-2">
+    <label> Name</label>
+    <input
+      class="form-control bg-primary text-white"
+      [paModel]="newProduct.name"
+      (paModelChange)="newProduct.name = $event"
+    />
+  </div>
   <form novalidate #form="ngForm" (ngSubmit)="submitForm(form)">
     <div class="bg-danger text-white p-2 mb-2" *ngIf="formSubmitted && !form.valid">
       There are problems with the form. Please correct the errors before submitting.

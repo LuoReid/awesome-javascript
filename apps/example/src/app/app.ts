@@ -12,10 +12,11 @@ import {
 } from '@angular/forms';
 import { LimitValidator } from './limit.validator';
 import { PaAttrDirective } from './attr.directive';
+import { PaModel } from './twoway.directive';
 // debugger;
 @Component({
   selector: 'app',
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, PaAttrDirective],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, PaAttrDirective, PaModel],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
