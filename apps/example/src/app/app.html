@@ -20,6 +20,8 @@
         trackBy: getKey
       "
       [pa-attr]="getProducts().length < 6 ? 'bg-success' : 'bg-warning'"
+      [pa-product]="p"
+      (pa-category)="newProduct.category = $event"
     >
       <!-- class="text-white"
       [class.bg-primary]="odd"

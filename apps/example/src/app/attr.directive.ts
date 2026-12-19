@@ -1,4 +1,13 @@
-import { Attribute, Directive, ElementRef, Input, SimpleChange } from '@angular/core';
+import {
+  Attribute,
+  Directive,
+  ElementRef,
+  EventEmitter,
+  Input,
+  Output,
+  SimpleChange,
+} from '@angular/core';
+import { Product } from './product.model';
 
 @Directive({ selector: '[pa-attr]' })
 export class PaAttrDirective {
@@ -7,13 +16,19 @@ export class PaAttrDirective {
     // @Attribute('pa-attr') bgClass: string,
   ) {
     // ref.nativeElement.classList.add(bgClass || 'bg-success', 'text-white');
+    this.ref.nativeElement.addEventListener('click', (_e: any) => {
+      if (this.product != null) {
+        this.click.emit(this.product.category);
+      }
+    });
   }
   @Input('pa-attr')
   bgClass?: string | null;
+  @Input('pa-product')
+  product: Product | undefined;
+  @Output('pa-category')
+  click = new EventEmitter<string>();
 
-  ngOnInit() {
-    this.ref.nativeElement.classList.add(this.bgClass || 'bg-success', 'text-white');
-  }
   ngOnChanges(changes: { [property: string]: SimpleChange }) {
     let change = changes['bgClass'];
     let classList = this.ref.nativeElement.classList;
@@ -23,5 +38,9 @@ export class PaAttrDirective {
     if (!classList.contains(change.currentValue)) {
       classList.add(change.currentValue);
     }
+  }
+
+  ngOnInit() {
+    this.ref.nativeElement.classList.add(this.bgClass || 'bg-success', 'text-white');
   }
 }
