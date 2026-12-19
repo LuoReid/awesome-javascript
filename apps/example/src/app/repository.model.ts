@@ -15,7 +15,7 @@ export class Model {
   getProducts(): Product[] {
     return this.products;
   }
-  getProduct(id: number): Product {
+  getProduct(id: number): Product | undefined {
     return this.products.find((p) => this.locator(p, id))!;
   }
   saveProduct(product: Product) {

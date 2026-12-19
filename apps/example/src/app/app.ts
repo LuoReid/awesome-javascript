@@ -35,7 +35,7 @@ export class App {
   formGroup: ProductFormGroup = new ProductFormGroup();
   showTable: boolean = false;
 
-  getProduct(key: number): Product {
+  getProduct(key: number): Product | undefined {
     return this.model.getProduct(key);
   }
   getProducts(): Product[] {

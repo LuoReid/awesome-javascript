@@ -6,37 +6,36 @@
       <label><input type="checkbox" [(ngModel)]="showTable" /> Show Table</label>
     </div>
   </div>
-  <ng-template [paIf]="showTable">
-    <table class="table table-sm table-bordered mt-1 text-dark">
-      <tr class="text-dark">
-        <th></th>
-        <th>Name</th>
-        <th>Category</th>
-        <th>Price</th>
-      </tr>
-      <tr
-        *ngFor="
-          let p of model.getProducts();
-          let i = index;
-          let odd = odd;
-          let first = first;
-          let last = last;
-          trackBy: getKey
-        "
-        [pa-attr]="getProducts().length < 6 ? 'bg-success' : 'bg-warning'"
-        [pa-product]="p"
-        (pa-category)="newProduct.category = $event"
-      >
-        <!-- class="text-white"
+  <table *paIf="showTable" class="table table-sm table-bordered mt-1 text-dark">
+    <tr class="text-dark">
+      <th></th>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Price</th>
+    </tr>
+    <tr
+      *ngFor="
+        let p of model.getProducts();
+        let i = index;
+        let odd = odd;
+        let first = first;
+        let last = last;
+        trackBy: getKey
+      "
+      [pa-attr]="getProducts().length < 6 ? 'bg-success' : 'bg-warning'"
+      [pa-product]="p"
+      (pa-category)="newProduct.category = $event"
+    >
+      <!-- class="text-white"
       [class.bg-primary]="odd"
       [class.bg-info]="!odd"
       [class.bg-warning]="getSelected(p)" -->
-        <td (mouseover)="selectedProduct = p.name">{{ i + 1 }}</td>
-        <td>{{ p.name }}</td>
-        <td [pa-attr]="p.category == 'Soccer' ? 'bg-info' : null">{{ p.category }}</td>
-        <td [pa-attr]="'bg-info'">{{ p.price }}</td>
-      </tr>
-      <!-- <ng-template
+      <td (mouseover)="selectedProduct = p.name">{{ i + 1 }}</td>
+      <td>{{ p.name }}</td>
+      <td [pa-attr]="p.category == 'Soccer' ? 'bg-info' : null">{{ p.category }}</td>
+      <td [pa-attr]="'bg-info'">{{ p.price }}</td>
+    </tr>
+    <!-- <ng-template
     ngFor
     let-p
     [ngForOf]="getProducts()"
@@ -51,8 +50,8 @@
       <td>{{ p.price }} ---Rounded:{{ getProductPrice(p.id) }}</td>
     </tr>
   </ng-template> -->
-    </table>
-  </ng-template>
+  </table>
+
   <div class="bg-info text-white mb-2 p-2">Model Data:{{ jsonProduct }}</div>
 
   <form class="m-2" novalidate [formGroup]="formGroup" (ngSubmit)="submitForm1()">
