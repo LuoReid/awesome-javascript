@@ -34,3 +34,7 @@ C17 understand components
 组件是一种定义了自己的 HTML 内容和可选 CSS 样式的指令
 组件可用于定义自包容的功能块，这使得项目易于管理，并让程序功能更易于复用
 https://developer.mozilla.org/zh-CN/docs/Web/API/Web_components/Using_shadow_DOM
+
+C18
+管道是类，用来格式化显示给用户的数据。
+管道可在一个单独的类中预定义逻辑，这个类可用于应用程序，确保数据以一致形式显示

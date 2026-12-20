@@ -14,8 +14,8 @@ import { LimitValidator } from './limit.validator';
 @Component({
   selector: 'paProductForm',
   templateUrl: 'productForm.component.html',
-  styleUrls: ['productForm.component.css'],
-  encapsulation: ViewEncapsulation.Emulated,
+  // styleUrls: ['productForm.component.css'],
+  // encapsulation: ViewEncapsulation.Emulated,
   imports: [FormsModule, ReactiveFormsModule, CommonModule],
 })
 export class ProductFormComponent {

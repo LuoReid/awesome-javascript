@@ -30,7 +30,7 @@ import { PaToggleView } from './toggleView.component';
     PaToggleView,
   ],
   templateUrl: './app.html',
-  styles: ['/deep/ div {border:2px black solid; font-style:italic}'],
+  // styles: ['/deep/ div {border:2px black solid; font-style:italic}'],
 })
 export class App {
   protected readonly title = signal('example');

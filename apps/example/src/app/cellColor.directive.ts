@@ -1,6 +1,6 @@
 import { Directive, HostBinding } from '@angular/core';
 
-@Directive({ selector: 'td' })
+@Directive({ selector: 'td[paApplyCode' })
 export class PaCellColor {
   @HostBinding('class')
   bgClass: string = '';

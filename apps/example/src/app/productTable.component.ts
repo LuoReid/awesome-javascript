@@ -12,6 +12,10 @@ import { PaCellColor } from './cellColor.directive';
 export class ProductTableComponent {
   @Input('model')
   dataModel!: Model;
+  taxRate: number = 0;
+  categoryFilter: string | undefined;
+  itemCount: number = 3;
+
   getProduct(key: number): Product | undefined {
     return this.dataModel.getProduct(key);
   }
