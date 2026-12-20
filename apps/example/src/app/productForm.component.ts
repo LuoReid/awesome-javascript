@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Product } from './product.model';
 import {
   FormControl,
@@ -10,12 +10,12 @@ import {
 } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { LimitValidator } from './limit.validator';
-import { PaIteratorDirective } from './iterator.directive';
 
 @Component({
   selector: 'paProductForm',
   templateUrl: 'productForm.component.html',
-  styles: ['div { background-color: lightgreen}'],
+  styleUrls: ['productForm.component.css'],
+  encapsulation: ViewEncapsulation.Emulated,
   imports: [FormsModule, ReactiveFormsModule, CommonModule],
 })
 export class ProductFormComponent {
