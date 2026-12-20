@@ -1,12 +1,13 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, QueryList, ViewChildren } from '@angular/core';
 import { Model } from './repository.model';
 import { Product } from './product.model';
 import { PaIteratorDirective } from './iterator.directive';
+import { PaCellColor } from './cellColor.directive';
 
 @Component({
   selector: 'paProductTable',
   templateUrl: 'productTable.component.html',
-  imports: [PaIteratorDirective],
+  imports: [PaIteratorDirective, PaCellColor],
 })
 export class ProductTableComponent {
   @Input('model')
@@ -21,4 +22,20 @@ export class ProductTableComponent {
     this.dataModel.deleteProduct(key);
   }
   showTable: boolean = true;
+
+  @ViewChildren(PaCellColor)
+  viewChildren!: QueryList<PaCellColor>;
+  ngAfterViewInit() {
+    this.viewChildren.changes.subscribe(() => {
+      this.updateViewChildren();
+    });
+    this.updateViewChildren();
+  }
+  private updateViewChildren() {
+    setTimeout(() => {
+      this.viewChildren.forEach((child, index) => {
+        child.setColor(!!(index % 2));
+      });
+    }, 0);
+  }
 }
