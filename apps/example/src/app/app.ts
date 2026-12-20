@@ -17,6 +17,8 @@ import { PaStructureDirective } from './structure.directive';
 import { PaIteratorDirective } from './iterator.directive';
 import { PaCellColor } from './cellColor.directive';
 import { PaCellColorSwitcher } from './cellColorSwitcher.directive';
+import { ProductFormComponent } from './productForm.component';
+import { ProductTableComponent } from './productTable.component';
 // debugger;
 @Component({
   selector: 'app',
@@ -30,6 +32,8 @@ import { PaCellColorSwitcher } from './cellColorSwitcher.directive';
     PaIteratorDirective,
     PaCellColor,
     PaCellColorSwitcher,
+    ProductFormComponent,
+    ProductTableComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',

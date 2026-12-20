@@ -30,3 +30,6 @@ caniuse.com
 C15
 属性指令attribute directive
 结构型指令structural directive
+C17 understand components
+组件是一种定义了自己的 HTML 内容和可选 CSS 样式的指令
+组件可用于定义自包容的功能块，这使得项目易于管理，并让程序功能更易于复用
