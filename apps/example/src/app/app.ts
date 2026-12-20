@@ -15,6 +15,8 @@ import { PaAttrDirective } from './attr.directive';
 import { PaModel } from './twoway.directive';
 import { PaStructureDirective } from './structure.directive';
 import { PaIteratorDirective } from './iterator.directive';
+import { PaCellColor } from './cellColor.directive';
+import { PaCellColorSwitcher } from './cellColorSwitcher.directive';
 // debugger;
 @Component({
   selector: 'app',
@@ -26,6 +28,8 @@ import { PaIteratorDirective } from './iterator.directive';
     PaModel,
     PaStructureDirective,
     PaIteratorDirective,
+    PaCellColor,
+    PaCellColorSwitcher,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
@@ -36,6 +40,7 @@ export class App {
   model: Model = new Model();
   formGroup: ProductFormGroup = new ProductFormGroup();
   showTable: boolean = false;
+  darkColor: boolean = false;
 
   getProduct(key: number): Product | undefined {
     return this.model.getProduct(key);

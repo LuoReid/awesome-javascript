@@ -2,11 +2,18 @@
   <div class="text-white">
     <div class="bg-info p-2">There are {{ getProductCount() }} products.</div>
     <div class="bg-info">Selected Product: {{ selectedProduct || 'None' }}</div>
-    <div class="checkbox">
-      <label><input type="checkbox" [(ngModel)]="showTable" /> Show Table</label>
-    </div>
   </div>
-  <table *paIf="showTable" class="table table-sm table-bordered mt-1 text-dark">
+  <div class="checkbox">
+    <label><input type="checkbox" [(ngModel)]="showTable" /> Show Table</label>
+  </div>
+  <div class="checkbox">
+    <label><input type="checkbox" [(ngModel)]="darkColor" /> Dark Cell Color</label>
+  </div>
+  <table
+    *paIf="showTable"
+    class="table table-sm table-bordered table--striped"
+    [paCellDarkColor]="darkColor"
+  >
     <thead>
       <tr class="text-dark">
         <th></th>
