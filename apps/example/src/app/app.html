@@ -1,6 +1,6 @@
 <div class="row text-white m-2">
   <div class="col-4 p-2 bg-success"><paProductForm /></div>
-  <div class="col-8 p-2 bg-primary"><paProductTable /></div>
+  <div class="col-8 p-2 bg-primary"><paProductTable [model]="model" /></div>
   <div class="text-white">
     <div class="bg-info p-2">There are {{ getProductCount() }} products.</div>
     <div class="bg-info">Selected Product: {{ selectedProduct || 'None' }}</div>
