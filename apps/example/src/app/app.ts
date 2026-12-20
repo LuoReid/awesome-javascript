@@ -54,6 +54,9 @@ export class App {
   addProduct(p: Product): void {
     this.model.saveProduct(p);
   }
+  deleteProduct(key: number) {
+    this.model.deleteProduct(key);
+  }
   getValidationMessages(state: any, thingName?: string): string[] {
     let thing: string = state.path || thingName;
     let messages: string[] = [];

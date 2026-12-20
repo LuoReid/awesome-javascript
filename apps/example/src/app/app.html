@@ -13,6 +13,7 @@
         <th>Name</th>
         <th>Category</th>
         <th>Price</th>
+        <th></th>
       </tr>
     </thead>
     <!-- <tbody> -->
@@ -24,10 +25,13 @@
       let-even="even"
     >
       <tr [class.bg-info]="odd" [class.bg-warning]="even">
-        <td>{{ i + 1 }}</td>
-        <td>{{ item.name }}</td>
-        <td>{{ item.name }}</td>
-        <td>{{ item.price }}</td>
+        <td style="vertical-align: middle">{{ i + 1 }}</td>
+        <td style="vertical-align: middle">{{ item.name }}</td>
+        <td style="vertical-align: middle">{{ item.name }}</td>
+        <td style="vertical-align: middle">{{ item.price }}</td>
+        <td class="text-center">
+          <button class="btn btn-danger btn-sm" (click)="deleteProduct(item.id)">Delete</button>
+        </td>
       </tr>
     </ng-template>
     <tr
@@ -35,10 +39,13 @@
       [class.bg-info]="odd"
       [class.bg-warning]="even"
     >
-      <td>{{ i + 1 }}</td>
-      <td>{{ item.name }}</td>
-      <td>{{ item.name }}</td>
-      <td>{{ item.price }}</td>
+      <td style="vertical-align: middle">{{ i + 1 }}</td>
+      <td style="vertical-align: middle">{{ item.name }}</td>
+      <td style="vertical-align: middle">{{ item.name }}</td>
+      <td style="vertical-align: middle">{{ item.price }}</td>
+      <td class="text-center">
+        <button class="btn btn-danger btn-sm" (click)="deleteProduct(item.id)">Delete</button>
+      </td>
     </tr>
     <tr
       *ngFor="

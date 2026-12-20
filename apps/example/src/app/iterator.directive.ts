@@ -6,12 +6,14 @@ import {
   IterableDiffers,
   TemplateRef,
   ViewContainerRef,
+  ViewRef,
 } from '@angular/core';
 import { DefaultValueAccessor } from '@angular/forms';
 
 @Directive({ selector: '[paForOf]' })
 export class PaIteratorDirective {
   private differ!: DefaultIterableDiffer<any>;
+  private views: Map<any, PaIteratorContext> = new Map<any, PaIteratorContext>();
   constructor(
     private container: ViewContainerRef,
     private template: TemplateRef<Object>,
@@ -34,11 +36,23 @@ export class PaIteratorDirective {
       console.log('ngDoCheck called, changes detected');
       const count = changes.length;
       changes.forEachAddedItem((addition) => {
-        return this.container.createEmbeddedView(
-          this.template,
-          new PaIteratorContext(addition.item, addition.currentIndex ?? 0, count),
-        );
+        const context = new PaIteratorContext(addition.item, addition.currentIndex ?? 0, count);
+        context.view = this.container.createEmbeddedView(this.template, context);
+        this.views.set(addition.trackById, context);
       });
+      let removals = false;
+      changes.forEachRemovedItem((removal) => {
+        removals = true;
+        const context = this.views.get(removal.trackById);
+        if (context != null) {
+          this.container.remove(this.container.indexOf(context.view));
+          this.views.delete(removal.trackById);
+        }
+      });
+      if (removals) {
+        let index = 0;
+        this.views.forEach((context) => context.setData(index++, this.views.size));
+      }
     }
   }
   private updateContent() {
@@ -52,24 +66,29 @@ export class PaIteratorDirective {
   }
 }
 class PaIteratorContext {
-  odd: boolean;
-  even: boolean;
-  first: boolean;
-  last: boolean;
+  index!: number;
+  odd: boolean = false;
+  even: boolean = false;
+  first: boolean = false;
+  last: boolean = false;
+  view!: ViewRef;
   constructor(
     public $implicit: any,
-    public index: number,
+    public position: number,
     total: number,
   ) {
-    this.odd = index % 2 == 1;
-    this.even = !this.odd;
-    this.first = index == 0;
-    this.last = index == total - 1;
-
+    this.setData(position, total);
     // setInterval(() => {
     //   this.odd = !this.odd;
     //   this.even = !this.even;
     //   this.$implicit.price++;
     // }, 2000);
+  }
+  setData(index: number, total: number) {
+    this.index = index;
+    this.odd = index % 2 == 1;
+    this.even = !this.odd;
+    this.first = index == 0;
+    this.last = index == total - 1;
   }
 }
