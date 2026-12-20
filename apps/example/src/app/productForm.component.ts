@@ -15,6 +15,7 @@ import { PaIteratorDirective } from './iterator.directive';
 @Component({
   selector: 'paProductForm',
   templateUrl: 'productForm.component.html',
+  styles: ['div { background-color: lightgreen}'],
   imports: [FormsModule, ReactiveFormsModule, CommonModule],
 })
 export class ProductFormComponent {
