@@ -8,6 +8,14 @@
     <option value="50">50%</option>
   </select>
 </div>
+<div>
+  <label>Category Filter:</label>
+  <select [(ngModel)]="categoryFilter" id="">
+    <option>Watersports</option>
+    <option>Soccer</option>
+    <option>Chess</option>
+  </select>
+</div>
 <table class="table table-sm table-bordered table--striped">
   <thead>
     <tr class="text-dark">
@@ -19,7 +27,12 @@
     </tr>
   </thead>
   <tr
-    *paFor="let item of getProducts(); let i = index; let odd = odd; let even = even"
+    *paFor="
+      let item of getProducts() | filter: categoryFilter;
+      let i = index;
+      let odd = odd;
+      let even = even
+    "
     [class.bg-info]="odd"
     [class.bg-warning]="even"
   >

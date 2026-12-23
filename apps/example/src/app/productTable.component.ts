@@ -5,11 +5,20 @@ import { PaIteratorDirective } from './iterator.directive';
 import { PaCellColor } from './cellColor.directive';
 import { CurrencyPipe } from '@angular/common';
 import { PaAddTaxPipe } from './addTax.pipe';
+import { FormsModule } from '@angular/forms';
+import { PaCategoryFilterPipe } from './categoryFilter.pipe';
 
 @Component({
   selector: 'paProductTable',
   templateUrl: 'productTable.component.html',
-  imports: [PaIteratorDirective, PaCellColor, CurrencyPipe, PaAddTaxPipe],
+  imports: [
+    FormsModule,
+    PaIteratorDirective,
+    PaCellColor,
+    CurrencyPipe,
+    PaAddTaxPipe,
+    PaCategoryFilterPipe,
+  ],
 })
 export class ProductTableComponent {
   @Input('model')
