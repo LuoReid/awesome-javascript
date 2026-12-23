@@ -3,7 +3,7 @@ import { Model } from './repository.model';
 import { Product } from './product.model';
 import { PaIteratorDirective } from './iterator.directive';
 import { PaCellColor } from './cellColor.directive';
-import { CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, DecimalPipe, registerLocaleData } from '@angular/common';
 import { PaAddTaxPipe } from './addTax.pipe';
 import { FormsModule } from '@angular/forms';
 import { PaCategoryFilterPipe } from './categoryFilter.pipe';
@@ -18,6 +18,7 @@ import { PaCategoryFilterPipe } from './categoryFilter.pipe';
     CurrencyPipe,
     PaAddTaxPipe,
     PaCategoryFilterPipe,
+    DecimalPipe,
   ],
 })
 export class ProductTableComponent {
