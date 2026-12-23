@@ -4,11 +4,12 @@ import { Product } from './product.model';
 import { PaIteratorDirective } from './iterator.directive';
 import { PaCellColor } from './cellColor.directive';
 import { CurrencyPipe } from '@angular/common';
+import { PaAddTaxPipe } from './addTax.pipe';
 
 @Component({
   selector: 'paProductTable',
   templateUrl: 'productTable.component.html',
-  imports: [PaIteratorDirective, PaCellColor, CurrencyPipe],
+  imports: [PaIteratorDirective, PaCellColor, CurrencyPipe, PaAddTaxPipe],
 })
 export class ProductTableComponent {
   @Input('model')
