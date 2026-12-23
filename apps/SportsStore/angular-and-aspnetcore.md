@@ -38,3 +38,4 @@ https://developer.mozilla.org/zh-CN/docs/Web/API/Web_components/Using_shadow_DOM
 C18
 管道是类，用来格式化显示给用户的数据。
 管道可在一个单独的类中预定义逻辑，这个类可用于应用程序，确保数据以一致形式显示
+http://en.wikipedia.org/wiki/ISO_4217
