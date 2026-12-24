@@ -19,9 +19,9 @@
 </div>
 
 <div class="bg-info p-2 text-white">
-  <div>Date formatted from object:{{ dateObject | date }}</div>
-  <div>Date formatted from string:{{ dateString | date }}</div>
-  <div>Date formatted from number:{{ dateNumber | date }}</div>
+  <div>Date formatted as shortDate: {{ dateObject | date: 'shortDate' }}</div>
+  <div>Date formatted as mediumDate: {{ dateString | date: 'mediumDate' }}</div>
+  <div>Date formatted as longDate: {{ dateNumber | date: 'longDate' }}</div>
 </div>
 <table class="table table-sm table-bordered table--striped">
   <thead>
