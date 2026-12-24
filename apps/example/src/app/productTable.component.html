@@ -26,6 +26,14 @@
 <div class="bg-info p-2 text-white">
   <div>{{ getProducts() | json }}</div>
 </div>
+<div>
+  <label>Number of items:</label>
+  <select #countSelect [value]="itemCount || 1" (change)="itemCount = +countSelect.value">
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+  </select>
+</div>
 <table class="table table-sm table-bordered table--striped">
   <thead>
     <tr class="text-dark">
@@ -38,7 +46,7 @@
   </thead>
   <tr
     *paFor="
-      let item of getProducts() | filter: categoryFilter;
+      let item of getProducts() | slice: 0 : itemCount || 1;
       let i = index;
       let odd = odd;
       let even = even

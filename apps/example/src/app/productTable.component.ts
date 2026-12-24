@@ -11,6 +11,7 @@ import {
   LowerCasePipe,
   PercentPipe,
   registerLocaleData,
+  SlicePipe,
   TitleCasePipe,
   UpperCasePipe,
 } from '@angular/common';
@@ -35,6 +36,7 @@ import { PaCategoryFilterPipe } from './categoryFilter.pipe';
     LowerCasePipe,
     TitleCasePipe,
     JsonPipe,
+    SlicePipe,
   ],
 })
 export class ProductTableComponent {
