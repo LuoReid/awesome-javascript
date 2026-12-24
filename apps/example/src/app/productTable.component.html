@@ -44,8 +44,8 @@
     [class.bg-warning]="even"
   >
     <td style="vertical-align: middle">{{ i + 1 }}</td>
-    <td style="vertical-align: middle">{{ item.name }}</td>
-    <td style="vertical-align: middle">{{ item.name }}</td>
+    <td style="vertical-align: middle">{{ item.name | titlecase }}</td>
+    <td style="vertical-align: middle">{{ item.category | lowercase }}</td>
     <td style="vertical-align: middle">
       {{ item.price | addTax: taxRate || 0 | currency: 'USD' : 'symbol' : '2.2-2' }}
     </td>

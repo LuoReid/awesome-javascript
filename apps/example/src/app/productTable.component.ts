@@ -7,8 +7,11 @@ import {
   CurrencyPipe,
   DatePipe,
   DecimalPipe,
+  LowerCasePipe,
   PercentPipe,
   registerLocaleData,
+  TitleCasePipe,
+  UpperCasePipe,
 } from '@angular/common';
 import { PaAddTaxPipe } from './addTax.pipe';
 import { FormsModule } from '@angular/forms';
@@ -27,6 +30,9 @@ import { PaCategoryFilterPipe } from './categoryFilter.pipe';
     DecimalPipe,
     PercentPipe,
     DatePipe,
+    UpperCasePipe,
+    LowerCasePipe,
+    TitleCasePipe,
   ],
 })
 export class ProductTableComponent {
