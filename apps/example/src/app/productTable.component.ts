@@ -3,7 +3,13 @@ import { Model } from './repository.model';
 import { Product } from './product.model';
 import { PaIteratorDirective } from './iterator.directive';
 import { PaCellColor } from './cellColor.directive';
-import { CurrencyPipe, DecimalPipe, PercentPipe, registerLocaleData } from '@angular/common';
+import {
+  CurrencyPipe,
+  DatePipe,
+  DecimalPipe,
+  PercentPipe,
+  registerLocaleData,
+} from '@angular/common';
 import { PaAddTaxPipe } from './addTax.pipe';
 import { FormsModule } from '@angular/forms';
 import { PaCategoryFilterPipe } from './categoryFilter.pipe';
@@ -20,6 +26,7 @@ import { PaCategoryFilterPipe } from './categoryFilter.pipe';
     PaCategoryFilterPipe,
     DecimalPipe,
     PercentPipe,
+    DatePipe,
   ],
 })
 export class ProductTableComponent {
@@ -28,7 +35,9 @@ export class ProductTableComponent {
   taxRate: number = 0;
   categoryFilter: string | undefined;
   itemCount: number = 3;
-
+  dateObject: Date = new Date(2020, 1, 20);
+  dateString: string = '2020-02-20T00:00:00.000Z';
+  dateNumber: number = 1582156800000;
   getProduct(key: number): Product | undefined {
     return this.dataModel.getProduct(key);
   }
