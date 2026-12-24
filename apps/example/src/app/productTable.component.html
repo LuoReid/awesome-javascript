@@ -1,0 +1,85 @@
+<div class="bg-info p-2">There are {{ getProducts().length }} items in the model</div>
+<div>
+  <label>Tax Rate:</label>
+  <select #taxRateSelect [value]="taxRate || 0" (change)="taxRate = +taxRateSelect.value" id="">
+    <option value="0">None</option>
+    <option value="10">{{ 0.1 | percent }}</option>
+    <option value="20">{{ 0.2 | percent }}</option>
+    <option value="50">{{ 0.5 | percent }}</option>
+    <option value="150">{{ 1.5 | percent }}</option>
+  </select>
+</div>
+<div>
+  <label>Category Filter:</label>
+  <select [(ngModel)]="categoryFilter" id="">
+    <option>Watersports</option>
+    <option>Soccer</option>
+    <option>Chess</option>
+  </select>
+</div>
+
+<div class="bg-info p-2 text-white">
+  <div>Date formatted as shortDate: {{ dateObject | date: 'shortDate' }}</div>
+  <div>Date formatted as mediumDate: {{ dateString | date: 'mediumDate' }}</div>
+  <div>Date formatted as longDate: {{ dateNumber | date: 'longDate' }}</div>
+</div>
+<div class="bg-info p-2 text-white">
+  <div>{{ getProducts() | json }}</div>
+</div>
+<div>
+  <label>Number of items:</label>
+  <select #countSelect [value]="itemCount || 1" (change)="itemCount = +countSelect.value">
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+  </select>
+</div>
+<table class="table table-sm table-bordered table--striped">
+  <tr>
+    <th>Key</th>
+    <th>Value</th>
+  </tr>
+  <tr *paFor="let item of getProducts() | keyvalue">
+    <td>{{ item.key }}</td>
+    <td>{{ item.value | json }}</td>
+  </tr>
+</table>
+
+<table class="table table-sm table-bordered table--striped">
+  <thead>
+    <tr class="text-dark">
+      <th></th>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Message</th>
+      <th>Price</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tr
+    *paFor="
+      let item of getProducts() | slice: 0 : itemCount || 1;
+      let i = index;
+      let odd = odd;
+      let even = even
+    "
+    [class.bg-info]="odd"
+    [class.bg-warning]="even"
+  >
+    <td style="vertical-align: middle">{{ i + 1 }}</td>
+    <td style="vertical-align: middle">{{ item.name | titlecase }}</td>
+    <td style="vertical-align: middle">{{ item.category | lowercase }}</td>
+    <td>Helps you {{ item.category | i18nSelect: selectMap }}</td>
+    <td style="vertical-align: middle">
+      {{ item.price | addTax: taxRate || 0 | currency: 'USD' : 'symbol' : '2.2-2' }}
+    </td>
+    <td class="text-center">
+      <button class="btn btn-danger btn-sm" (click)="deleteProduct(item.id)">Delete</button>
+    </td>
+  </tr>
+</table>
+<div class="bg-info text-white p-2">
+  <div>There are {{ 1 | i18nPlural: numberMap }}</div>
+  <div>There are {{ 2 | i18nPlural: numberMap }}</div>
+  <div>There are {{ 100 | i18nPlural: numberMap }}</div>
+</div>
