@@ -8,6 +8,7 @@ import {
   DatePipe,
   DecimalPipe,
   JsonPipe,
+  KeyValuePipe,
   LowerCasePipe,
   PercentPipe,
   registerLocaleData,
@@ -37,6 +38,7 @@ import { PaCategoryFilterPipe } from './categoryFilter.pipe';
     TitleCasePipe,
     JsonPipe,
     SlicePipe,
+    KeyValuePipe,
   ],
 })
 export class ProductTableComponent {
