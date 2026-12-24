@@ -7,6 +7,7 @@ import {
   CurrencyPipe,
   DatePipe,
   DecimalPipe,
+  I18nPluralPipe,
   I18nSelectPipe,
   JsonPipe,
   KeyValuePipe,
@@ -41,6 +42,7 @@ import { PaCategoryFilterPipe } from './categoryFilter.pipe';
     SlicePipe,
     KeyValuePipe,
     I18nSelectPipe,
+    I18nPluralPipe,
   ],
 })
 export class ProductTableComponent {
@@ -54,6 +56,7 @@ export class ProductTableComponent {
   dateNumber: number = 1582156800000;
 
   selectMap = { Watersports: 'stay dry', Soccer: 'score goals', other: 'have fun' };
+  numberMap = { '=1': 'one product', '=2': 'two products', other: '# products' };
 
   getProduct(key: number): Product | undefined {
     return this.dataModel.getProduct(key);

@@ -51,7 +51,7 @@
       <th></th>
       <th>Name</th>
       <th>Category</th>
-      <th></th>
+      <th>Message</th>
       <th>Price</th>
       <th></th>
     </tr>
@@ -78,3 +78,8 @@
     </td>
   </tr>
 </table>
+<div class="bg-info text-white p-2">
+  <div>There are {{ 1 | i18nPlural: numberMap }}</div>
+  <div>There are {{ 2 | i18nPlural: numberMap }}</div>
+  <div>There are {{ 100 | i18nPlural: numberMap }}</div>
+</div>
