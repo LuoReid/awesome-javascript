@@ -23,6 +23,9 @@
   <div>Date formatted as mediumDate: {{ dateString | date: 'mediumDate' }}</div>
   <div>Date formatted as longDate: {{ dateNumber | date: 'longDate' }}</div>
 </div>
+<div class="bg-info p-2 text-white">
+  <div>{{ getProducts() | json }}</div>
+</div>
 <table class="table table-sm table-bordered table--striped">
   <thead>
     <tr class="text-dark">
