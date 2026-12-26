@@ -12,6 +12,7 @@ import { CommonModule } from '@angular/common';
 import { LimitValidator } from './limit.validator';
 import { PaDiscountDisplayComponent } from './discountDisplay.component';
 import { PaDiscountEditorComponent } from './discountEditor.component';
+import { Model } from './repository.model';
 
 @Component({
   selector: 'paProductForm',
@@ -28,9 +29,10 @@ import { PaDiscountEditorComponent } from './discountEditor.component';
 })
 export class ProductFormComponent {
   newProduct: Product = new Product();
-  @Output('paNewProduct')
-  newProductEvent = new EventEmitter<Product>();
+  // @Output('paNewProduct')
+  // newProductEvent = new EventEmitter<Product>();
   formGroup: ProductFormGroup = new ProductFormGroup();
+  constructor(private model: Model) {}
 
   submitForm1() {
     (Object.keys(this.formGroup.controls) as (keyof Product)[]).forEach((key) => {
@@ -39,7 +41,8 @@ export class ProductFormComponent {
     this.formSubmitted = true;
     if (this.formGroup.valid) {
       // this.addProduct(this.newProduct);
-      this.newProductEvent.emit(this.newProduct);
+      // this.newProductEvent.emit(this.newProduct);
+      this.model.saveProduct(this.newProduct);
       this.newProduct = new Product();
       this.formGroup.reset();
       this.formSubmitted = false;
@@ -47,7 +50,8 @@ export class ProductFormComponent {
   }
 
   submitForm(form: any) {
-    this.newProductEvent.emit(this.newProduct);
+    // this.newProductEvent.emit(this.newProduct);
+    this.model.saveProduct(this.newProduct);
     this.newProduct = new Product();
     form.reset();
   }

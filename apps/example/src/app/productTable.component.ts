@@ -55,8 +55,8 @@ import { PaDiscountAmountDirective } from './discountAmount.directive';
   ],
 })
 export class ProductTableComponent {
-  @Input('model')
-  dataModel!: Model;
+  // @Input('model')
+  // dataModel!: Model;
   taxRate: number = 0;
   categoryFilter: string | undefined;
   itemCount: number = 3;
@@ -67,6 +67,8 @@ export class ProductTableComponent {
   selectMap = { Watersports: 'stay dry', Soccer: 'score goals', other: 'have fun' };
   numberMap = { '=1': 'one product', '=2': 'two products', other: '# products' };
   // discounter: DiscountService = new DiscountService();
+
+  constructor(private dataModel: Model) {}
 
   getProduct(key: number): Product | undefined {
     return this.dataModel.getProduct(key);

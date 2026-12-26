@@ -33,11 +33,11 @@ import { PaToggleView } from './toggleView.component';
   // styles: ['/deep/ div {border:2px black solid; font-style:italic}'],
 })
 export class App {
-  protected readonly title = signal('example');
-  title1 = 'example';
-  // model: Model = new Model();
-  constructor(public model: Model) {}
-  addProduct(p: Product): void {
-    this.model.saveProduct(p);
-  }
+  // protected readonly title = signal('example');
+  // title1 = 'example';
+  // // model: Model = new Model();
+  // constructor(public model: Model) {}
+  // addProduct(p: Product): void {
+  //   this.model.saveProduct(p);
+  // }
 }
