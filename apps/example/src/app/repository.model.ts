@@ -1,13 +1,15 @@
+import { Injectable } from '@angular/core';
 import { SimpleDataSource } from './datasource.model';
 import { Product } from './product.model';
 
+@Injectable()
 export class Model {
-  private dataSource: SimpleDataSource;
+  // private dataSource: SimpleDataSource;
   private products: Product[];
   private locator = (p: Product, id: number) => p.id === id;
 
-  constructor() {
-    this.dataSource = new SimpleDataSource();
+  constructor(private dataSource: SimpleDataSource) {
+    // this.dataSource = new SimpleDataSource();
     this.products = new Array<Product>();
     this.dataSource.getData().forEach((p) => this.products.push(p));
   }

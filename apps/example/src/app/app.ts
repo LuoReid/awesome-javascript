@@ -35,7 +35,8 @@ import { PaToggleView } from './toggleView.component';
 export class App {
   protected readonly title = signal('example');
   title1 = 'example';
-  model: Model = new Model();
+  // model: Model = new Model();
+  constructor(public model: Model) {}
   addProduct(p: Product): void {
     this.model.saveProduct(p);
   }
