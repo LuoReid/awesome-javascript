@@ -6,6 +6,8 @@ import { DiscountService } from './discount.service';
   template: `<div class="bg-info text-white p-2">The discount is {{ discounter.discount }}</div>`,
 })
 export class PaDiscountDisplayComponent {
-  @Input('discounter')
-  discounter!: DiscountService;
+  // @Input('discounter')
+  // discounter!: DiscountService;
+
+  constructor(public discounter: DiscountService) {}
 }

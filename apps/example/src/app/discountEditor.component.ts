@@ -11,6 +11,7 @@ import { FormsModule } from '@angular/forms';
   imports: [FormsModule],
 })
 export class PaDiscountEditorComponent {
-  @Input('discounter')
-  discounter: DiscountService = new DiscountService();
+  // @Input('discounter')
+  // discounter: DiscountService = new DiscountService();
+  constructor(public discounter: DiscountService) {}
 }

@@ -10,13 +10,21 @@ import {
 } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { LimitValidator } from './limit.validator';
+import { PaDiscountDisplayComponent } from './discountDisplay.component';
+import { PaDiscountEditorComponent } from './discountEditor.component';
 
 @Component({
   selector: 'paProductForm',
   templateUrl: 'productForm.component.html',
   // styleUrls: ['productForm.component.css'],
   // encapsulation: ViewEncapsulation.Emulated,
-  imports: [FormsModule, ReactiveFormsModule, CommonModule],
+  imports: [
+    FormsModule,
+    ReactiveFormsModule,
+    CommonModule,
+    PaDiscountDisplayComponent,
+    PaDiscountEditorComponent,
+  ],
 })
 export class ProductFormComponent {
   newProduct: Product = new Product();
