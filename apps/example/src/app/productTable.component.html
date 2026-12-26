@@ -19,10 +19,13 @@
 </div>
 <div>
   <label>Number of items:</label>
-  <select #countSelect [value]="itemCount || 1" (change)="itemCount = +countSelect.value">
+  <select #countSelect [value]="itemCount || 9" (change)="itemCount = +countSelect.value">
     <option value="1">1</option>
     <option value="2">2</option>
     <option value="3">3</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+    <option value="6">6</option>
   </select>
 </div>
 
@@ -51,8 +54,11 @@
     <td style="vertical-align: middle">{{ item.name | titlecase }}</td>
     <td style="vertical-align: middle">{{ item.category | lowercase }}</td>
     <td>Helps you {{ item.category | i18nSelect: selectMap }}</td>
-    <td style="vertical-align: middle">
+    <!-- <td style="vertical-align: middle">
       {{ item.price | discount | currency: 'USD' : 'symbol' }}
+    </td> -->
+    <td style="vertical-align: middle" [pa-price]="item.price" #discount="discount">
+      {{ discount.discountedPrice | currency: 'USD' : 'symbol' }}
     </td>
     <td class="text-center">
       <button class="btn btn-danger btn-sm" (click)="deleteProduct(item.id)">Delete</button>

@@ -25,6 +25,7 @@ import { PaDiscountDisplayComponent } from './discountDisplay.component';
 import { PaDiscountEditorComponent } from './discountEditor.component';
 import { DiscountService } from './discount.service';
 import { PaDiscountPipe } from './discount.pipe';
+import { PaDiscountAmountDirective } from './discountAmount.directive';
 
 @Component({
   selector: 'paProductTable',
@@ -50,6 +51,7 @@ import { PaDiscountPipe } from './discount.pipe';
     PaDiscountDisplayComponent,
     PaDiscountEditorComponent,
     PaDiscountPipe,
+    PaDiscountAmountDirective,
   ],
 })
 export class ProductTableComponent {
