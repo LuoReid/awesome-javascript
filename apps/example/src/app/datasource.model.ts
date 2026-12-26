@@ -1,5 +1,7 @@
+import { Injectable } from '@angular/core';
 import { Product } from './product.model';
 
+@Injectable()
 export class SimpleDataSource {
   private data: Product[];
   constructor() {

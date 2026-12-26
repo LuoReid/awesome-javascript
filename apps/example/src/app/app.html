@@ -1,6 +1,8 @@
 <div class="row text-white m-2">
-  <div class="col-4 p-2 text-dark"><paProductForm (paNewProduct)="addProduct($event)" /></div>
+  <div class="col-4 p-2 text-dark">
+    <paProductForm />
+  </div>
   <div class="col-8 p-2 bg-primary">
-    <paToggleView> <paProductTable [model]="model" /></paToggleView>
+    <paToggleView> <paProductTable /></paToggleView>
   </div>
 </div>

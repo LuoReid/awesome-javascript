@@ -21,6 +21,11 @@ import {
 import { PaAddTaxPipe } from './addTax.pipe';
 import { FormsModule } from '@angular/forms';
 import { PaCategoryFilterPipe } from './categoryFilter.pipe';
+import { PaDiscountDisplayComponent } from './discountDisplay.component';
+import { PaDiscountEditorComponent } from './discountEditor.component';
+import { DiscountService } from './discount.service';
+import { PaDiscountPipe } from './discount.pipe';
+import { PaDiscountAmountDirective } from './discountAmount.directive';
 
 @Component({
   selector: 'paProductTable',
@@ -43,11 +48,15 @@ import { PaCategoryFilterPipe } from './categoryFilter.pipe';
     KeyValuePipe,
     I18nSelectPipe,
     I18nPluralPipe,
+    PaDiscountDisplayComponent,
+    PaDiscountEditorComponent,
+    PaDiscountPipe,
+    PaDiscountAmountDirective,
   ],
 })
 export class ProductTableComponent {
-  @Input('model')
-  dataModel!: Model;
+  // @Input('model')
+  // dataModel!: Model;
   taxRate: number = 0;
   categoryFilter: string | undefined;
   itemCount: number = 3;
@@ -57,6 +66,9 @@ export class ProductTableComponent {
 
   selectMap = { Watersports: 'stay dry', Soccer: 'score goals', other: 'have fun' };
   numberMap = { '=1': 'one product', '=2': 'two products', other: '# products' };
+  // discounter: DiscountService = new DiscountService();
+
+  constructor(private dataModel: Model) {}
 
   getProduct(key: number): Product | undefined {
     return this.dataModel.getProduct(key);
