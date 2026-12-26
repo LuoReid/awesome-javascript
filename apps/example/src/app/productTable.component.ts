@@ -24,6 +24,7 @@ import { PaCategoryFilterPipe } from './categoryFilter.pipe';
 import { PaDiscountDisplayComponent } from './discountDisplay.component';
 import { PaDiscountEditorComponent } from './discountEditor.component';
 import { DiscountService } from './discount.service';
+import { PaDiscountPipe } from './discount.pipe';
 
 @Component({
   selector: 'paProductTable',
@@ -48,6 +49,7 @@ import { DiscountService } from './discount.service';
     I18nPluralPipe,
     PaDiscountDisplayComponent,
     PaDiscountEditorComponent,
+    PaDiscountPipe,
   ],
 })
 export class ProductTableComponent {
