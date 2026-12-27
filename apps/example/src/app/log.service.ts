@@ -6,7 +6,7 @@ export enum LogLevel {
   ERROR,
 }
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class LogService {
   minimumLevel: LogLevel = LogLevel.INFO;
 
