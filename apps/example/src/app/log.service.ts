@@ -26,3 +26,15 @@ export class LogService {
     }
   }
 }
+@Injectable()
+export class SpecialLogService extends LogService {
+  constructor() {
+    super();
+    this.minimumLevel = LogLevel.DEBUG;
+  }
+  override logMessage(level: LogLevel, message: string) {
+    if (level >= this.minimumLevel) {
+      console.log(`Special Message (${LogLevel[level]}): ${message}`);
+    }
+  }
+}
