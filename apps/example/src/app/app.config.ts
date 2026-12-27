@@ -13,7 +13,7 @@ export const appConfig: ApplicationConfig = {
     DiscountService,
     Model,
     SimpleDataSource,
-
-    LogService,
+    { provide: LogService, useClass: LogService },
+    // LogService,
   ],
 };
