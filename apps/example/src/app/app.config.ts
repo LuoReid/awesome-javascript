@@ -4,6 +4,7 @@ import { registerLocaleData } from '@angular/common';
 import { DiscountService } from './discount.service';
 import { Model } from './repository.model';
 import { SimpleDataSource } from './datasource.model';
+import { LogService } from './log.service';
 registerLocaleData(localeFr);
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -12,5 +13,7 @@ export const appConfig: ApplicationConfig = {
     DiscountService,
     Model,
     SimpleDataSource,
+
+    LogService,
   ],
 };
