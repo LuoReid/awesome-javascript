@@ -16,9 +16,10 @@ export const appConfig: ApplicationConfig = {
     // { provide: LOCALE_ID, useValue: 'fr-FR' },
     DiscountService,
     { provide: LOG_LEVEL, useValue: LogLevel.DEBUG },
+    { provide: 'debugLevel', useExisting: LOG_LEVEL },
     {
       provide: LogService,
-      deps: [LOG_LEVEL],
+      deps: ['debugLevel'],
       useFactory: (level: LogLevel) => {
         let logger = new LogService();
         logger.minimumLevel = level;
