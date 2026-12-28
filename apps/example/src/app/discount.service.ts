@@ -4,9 +4,9 @@ import { LOG_SERVICE, LogLevel, LogService } from './log.service';
 @Injectable()
 export class DiscountService {
   private discountValue: number = 10;
-  private logger: LogService;
-  constructor(@Inject(LOG_SERVICE) private loggers: LogService[]) {
-    this.logger = loggers.find((l) => l.minimumLevel == LogLevel.DEBUG) || loggers[0];
+  // private logger: LogService;
+  constructor(private logger: LogService) {
+    // this.logger = loggers.find((l) => l.minimumLevel == LogLevel.DEBUG) || loggers[0];
   }
 
   public get discount(): number {
