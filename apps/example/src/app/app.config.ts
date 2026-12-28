@@ -15,7 +15,14 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     // { provide: LOCALE_ID, useValue: 'fr-FR' },
     DiscountService,
-    { provide: LogService, useValue: logger },
+    {
+      provide: LogService,
+      useFactory: () => {
+        let logger = new LogService();
+        logger.minimumLevel = LogLevel.DEBUG;
+        return logger;
+      },
+    },
     Model,
     SimpleDataSource,
   ],
