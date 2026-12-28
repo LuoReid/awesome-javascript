@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Inject,
+  Output,
+  SkipSelf,
+  ViewEncapsulation,
+} from '@angular/core';
 import { Product } from './product.model';
 import {
   FormControl,
@@ -37,7 +44,12 @@ export class ProductFormComponent {
   // @Output('paNewProduct')
   // newProductEvent = new EventEmitter<Product>();
   formGroup: ProductFormGroup = new ProductFormGroup();
-  constructor(private model: Model) {}
+  constructor(
+    private model: Model,
+    @Inject(VALUE_SERVICE) @SkipSelf() private serviceValue: string,
+  ) {
+    console.log('Service Value: ' + serviceValue);
+  }
 
   submitForm1() {
     (Object.keys(this.formGroup.controls) as (keyof Product)[]).forEach((key) => {
