@@ -5,6 +5,7 @@ import { DiscountService } from './discount.service';
 import { Model } from './repository.model';
 import { SimpleDataSource } from './datasource.model';
 import { LOG_LEVEL, LOG_SERVICE, LogLevel, LogService, SpecialLogService } from './log.service';
+import { VALUE_SERVICE } from './valueDisplay.directive.';
 registerLocaleData(localeFr);
 
 let logger = new LogService();
@@ -26,6 +27,7 @@ export const appConfig: ApplicationConfig = {
         return logger;
       },
     },
+    { provide: VALUE_SERVICE, useValue: 'Apples' },
     Model,
     SimpleDataSource,
   ],

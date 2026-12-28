@@ -12,6 +12,7 @@ import { PaCellColorSwitcher } from './cellColorSwitcher.directive';
 import { ProductFormComponent } from './productForm.component';
 import { ProductTableComponent } from './productTable.component';
 import { PaToggleView } from './toggleView.component';
+import { PaDisplayValueDirective } from './valueDisplay.directive.';
 // debugger;
 @Component({
   selector: 'app',
@@ -28,6 +29,7 @@ import { PaToggleView } from './toggleView.component';
     ProductFormComponent,
     ProductTableComponent,
     PaToggleView,
+    PaDisplayValueDirective,
   ],
   templateUrl: './app.html',
   // styles: ['/deep/ div {border:2px black solid; font-style:italic}'],

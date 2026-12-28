@@ -13,6 +13,8 @@ import { LimitValidator } from './limit.validator';
 import { PaDiscountDisplayComponent } from './discountDisplay.component';
 import { PaDiscountEditorComponent } from './discountEditor.component';
 import { Model } from './repository.model';
+import { VALUE_SERVICE } from './valueDisplay.directive.';
+import { PaDisplayValueDirective } from './valueDisplay.directive.';
 
 @Component({
   selector: 'paProductForm',
@@ -25,7 +27,10 @@ import { Model } from './repository.model';
     CommonModule,
     PaDiscountDisplayComponent,
     PaDiscountEditorComponent,
+    PaDisplayValueDirective,
   ],
+  // providers: [{ provide: VALUE_SERVICE, useValue: 'Oranges' }],
+  viewProviders: [{ provide: VALUE_SERVICE, useValue: 'Oranges' }],
 })
 export class ProductFormComponent {
   newProduct: Product = new Product();
