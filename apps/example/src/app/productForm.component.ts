@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Inject,
+  Output,
+  SkipSelf,
+  ViewEncapsulation,
+} from '@angular/core';
 import { Product } from './product.model';
 import {
   FormControl,
@@ -13,6 +20,8 @@ import { LimitValidator } from './limit.validator';
 import { PaDiscountDisplayComponent } from './discountDisplay.component';
 import { PaDiscountEditorComponent } from './discountEditor.component';
 import { Model } from './repository.model';
+import { VALUE_SERVICE } from './valueDisplay.directive.';
+import { PaDisplayValueDirective } from './valueDisplay.directive.';
 
 @Component({
   selector: 'paProductForm',
@@ -25,14 +34,22 @@ import { Model } from './repository.model';
     CommonModule,
     PaDiscountDisplayComponent,
     PaDiscountEditorComponent,
+    PaDisplayValueDirective,
   ],
+  // providers: [{ provide: VALUE_SERVICE, useValue: 'Oranges' }],
+  viewProviders: [{ provide: VALUE_SERVICE, useValue: 'Oranges' }],
 })
 export class ProductFormComponent {
   newProduct: Product = new Product();
   // @Output('paNewProduct')
   // newProductEvent = new EventEmitter<Product>();
   formGroup: ProductFormGroup = new ProductFormGroup();
-  constructor(private model: Model) {}
+  constructor(
+    private model: Model,
+    @Inject(VALUE_SERVICE) @SkipSelf() private serviceValue: string,
+  ) {
+    console.log('Service Value: ' + serviceValue);
+  }
 
   submitForm1() {
     (Object.keys(this.formGroup.controls) as (keyof Product)[]).forEach((key) => {

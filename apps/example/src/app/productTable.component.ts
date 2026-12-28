@@ -26,6 +26,7 @@ import { PaDiscountEditorComponent } from './discountEditor.component';
 import { DiscountService } from './discount.service';
 import { PaDiscountPipe } from './discount.pipe';
 import { PaDiscountAmountDirective } from './discountAmount.directive';
+import { LogService } from './log.service';
 
 @Component({
   selector: 'paProductTable',
@@ -53,6 +54,7 @@ import { PaDiscountAmountDirective } from './discountAmount.directive';
     PaDiscountPipe,
     PaDiscountAmountDirective,
   ],
+  providers: [LogService],
 })
 export class ProductTableComponent {
   // @Input('model')

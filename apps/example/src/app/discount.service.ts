@@ -1,8 +1,13 @@
-import { Injectable } from '@angular/core';
+import { Inject, Injectable } from '@angular/core';
+import { LOG_SERVICE, LogLevel, LogService } from './log.service';
 
 @Injectable()
 export class DiscountService {
   private discountValue: number = 10;
+  // private logger: LogService;
+  constructor(private logger: LogService) {
+    // this.logger = loggers.find((l) => l.minimumLevel == LogLevel.DEBUG) || loggers[0];
+  }
 
   public get discount(): number {
     return this.discountValue;
@@ -12,6 +17,7 @@ export class DiscountService {
     this.discountValue = newValue || 0;
   }
   public applyDiscount(price: number) {
+    this.logger.logInfoMessage(`Discount ${this.discount} applied to price: ${price}`);
     return Math.max(price - this.discountValue, 5);
   }
 }
