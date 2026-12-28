@@ -15,7 +15,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     // { provide: LOCALE_ID, useValue: 'fr-FR' },
     DiscountService,
-    { provide: LOG_LEVEL, useValue: LogLevel.DEBUG },
+    { provide: LOG_LEVEL, useValue: LogLevel.ERROR },
     { provide: 'debugLevel', useExisting: LOG_LEVEL },
     {
       provide: LogService,
