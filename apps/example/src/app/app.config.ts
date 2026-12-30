@@ -1,11 +1,16 @@
 import { ApplicationConfig, LOCALE_ID, provideBrowserGlobalErrorListeners } from '@angular/core';
 import localeFr from '@angular/common/locales/fr';
 import { registerLocaleData } from '@angular/common';
-import { DiscountService } from './discount.service';
-import { Model } from '../app/model/repository.model';
-import { SimpleDataSource } from '../app/model/datasource.model';
-import { LOG_LEVEL, LOG_SERVICE, LogLevel, LogService, SpecialLogService } from './log.service';
-import { VALUE_SERVICE } from './valueDisplay.directive.';
+import { DiscountService } from './common/discount.service';
+import { Model, SimpleDataSource } from '../app/model';
+import {
+  LOG_LEVEL,
+  LOG_SERVICE,
+  LogLevel,
+  LogService,
+  SpecialLogService,
+} from './common/log.service';
+import { VALUE_SERVICE } from './common/valueDisplay.directive';
 registerLocaleData(localeFr);
 
 let logger = new LogService();

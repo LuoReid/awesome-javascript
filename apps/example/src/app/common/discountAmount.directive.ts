@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { DiscountService } from './discount.service';
 
-@Directive({ selector: 'td[pa-price]', exportAs: 'discount' })
+@Directive({ selector: 'td[pa-price]', exportAs: 'discount', standalone: true })
 export class PaDiscountAmountDirective {
   private differ!: KeyValueDiffer<any, any>;
   constructor(

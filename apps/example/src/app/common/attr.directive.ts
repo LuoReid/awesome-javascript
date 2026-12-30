@@ -9,7 +9,7 @@ import {
   Output,
   SimpleChange,
 } from '@angular/core';
-import { Product } from '../app/model/product.model';
+import { Product } from '../model';
 
 @Directive({ selector: '[pa-attr]' })
 export class PaAttrDirective {
