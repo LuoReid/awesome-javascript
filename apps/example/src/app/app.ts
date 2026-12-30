@@ -1,7 +1,5 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Model } from './repository.model';
-import { Product } from './product.model';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PaAttrDirective } from './attr.directive';
 import { PaModel } from './twoway.directive';
@@ -13,6 +11,7 @@ import { ProductFormComponent } from './productForm.component';
 import { ProductTableComponent } from './productTable.component';
 import { PaToggleView } from './toggleView.component';
 import { PaDisplayValueDirective } from './valueDisplay.directive.';
+import { ModelModule } from './model';
 // debugger;
 @Component({
   selector: 'app',
@@ -26,6 +25,7 @@ import { PaDisplayValueDirective } from './valueDisplay.directive.';
     // PaIteratorDirective,
     // PaCellColor,
     // PaCellColorSwitcher,
+    ModelModule,
     ProductFormComponent,
     ProductTableComponent,
     PaToggleView,

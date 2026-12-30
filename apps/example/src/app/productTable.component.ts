@@ -1,6 +1,6 @@
 import { Component, Input, QueryList, ViewChildren } from '@angular/core';
-import { Model } from './repository.model';
-import { Product } from './product.model';
+import { Model } from '../app/model/repository.model';
+import { Product } from '../app/model/product.model';
 import { PaIteratorDirective } from './iterator.directive';
 import { PaCellColor } from './cellColor.directive';
 import {

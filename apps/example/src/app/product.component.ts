@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Model } from './repository.model';
+import { Model } from './model';
 
 @Component({
   selector: 'app',
