@@ -1,4 +1,4 @@
-<form novalidate #form="ngForm" (ngSubmit)="submitForm(form)">
+<!-- <form novalidate #form="ngForm" (ngSubmit)="submitForm(form)">
   <div class="bg-danger text-white p-2 mb-2" *ngIf="formSubmitted && !form.valid">
     There are problems with the form. Please correct the errors before submitting.
     <ul>
@@ -64,9 +64,9 @@
   >
     Create
   </button>
-</form>
+</form> -->
 
-<form class="m-2" novalidate [formGroup]="formGroup" (ngSubmit)="submitForm1()">
+<form novalidate [formGroup]="formGroup" (ngSubmit)="submitForm1()">
   <div class="bg-danger text-white p-2 mb-2" *ngIf="formSubmitted && formGroup.invalid">
     There are problems with the form
     <ul>
@@ -129,7 +129,7 @@
     Create
   </button>
 </form>
-<div class="bg-info text-white p-2 m-2">View Child Value: <span paDisplayValue> </span></div>
+<!-- <div class="bg-info text-white p-2 m-2">View Child Value: <span paDisplayValue> </span></div>
 <div class="bg-info text-white p-2 m-2">Content Child Value: <ng-content></ng-content></div>
 <paDiscountEditor />
-<paDiscountDisplay />
+<paDiscountDisplay /> -->

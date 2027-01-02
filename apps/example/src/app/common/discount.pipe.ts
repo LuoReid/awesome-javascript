@@ -2,7 +2,7 @@ import { Pipe } from '@angular/core';
 import { DiscountService } from './discount.service';
 import { LogService } from './log.service';
 
-@Pipe({ name: 'discount', pure: false })
+@Pipe({ name: 'discount', pure: false, standalone: true })
 export class PaDiscountPipe {
   constructor(
     private discount: DiscountService,

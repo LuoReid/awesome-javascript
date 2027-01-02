@@ -1,18 +1,17 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Model } from './repository.model';
-import { Product } from './product.model';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { PaAttrDirective } from './attr.directive';
-import { PaModel } from './twoway.directive';
-import { PaStructureDirective } from './structure.directive';
-import { PaIteratorDirective } from './iterator.directive';
-import { PaCellColor } from './cellColor.directive';
-import { PaCellColorSwitcher } from './cellColorSwitcher.directive';
-import { ProductFormComponent } from './productForm.component';
-import { ProductTableComponent } from './productTable.component';
-import { PaToggleView } from './toggleView.component';
-import { PaDisplayValueDirective } from './valueDisplay.directive.';
+import { PaAttrDirective } from './common/attr.directive';
+import { PaModel } from './common/twoway.directive';
+import { PaStructureDirective } from './common/structure.directive';
+import { PaIteratorDirective } from './common/iterator.directive';
+import { PaCellColor } from './common/cellColor.directive';
+import { PaCellColorSwitcher } from './common/cellColorSwitcher.directive';
+import { ProductFormComponent } from './components/productForm.component';
+import { ProductTableComponent } from './components/productTable.component';
+import { PaToggleView } from './components/toggleView.component';
+import { PaDisplayValueDirective } from './common/valueDisplay.directive';
+import { ModelModule } from './model';
 // debugger;
 @Component({
   selector: 'app',
@@ -26,6 +25,8 @@ import { PaDisplayValueDirective } from './valueDisplay.directive.';
     // PaIteratorDirective,
     // PaCellColor,
     // PaCellColorSwitcher,
+    ModelModule,
+    CommonModule,
     ProductFormComponent,
     ProductTableComponent,
     PaToggleView,

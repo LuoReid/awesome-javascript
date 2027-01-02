@@ -1,5 +1,5 @@
 import { Pipe } from '@angular/core';
-import { Product } from './product.model';
+import { Product } from '../model';
 
 @Pipe({ name: 'filter', pure: false })
 export class PaCategoryFilterPipe {

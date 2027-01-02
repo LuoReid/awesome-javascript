@@ -1,4 +1,4 @@
-<div class="bg-info p-2">There are {{ getProducts().length }} items in the model</div>
+<!-- <div class="bg-info p-2">There are {{ getProducts().length }} items in the model</div>
 <div>
   <label>Tax Rate:</label>
   <select #taxRateSelect [value]="taxRate || 0" (change)="taxRate = +taxRateSelect.value" id="">
@@ -27,7 +27,7 @@
     <option value="5">5</option>
     <option value="6">6</option>
   </select>
-</div>
+</div> -->
 
 <table class="table table-sm table-bordered table--striped">
   <thead>
@@ -41,12 +41,7 @@
     </tr>
   </thead>
   <tr
-    *paFor="
-      let item of getProducts() | slice: 0 : itemCount || 9;
-      let i = index;
-      let odd = odd;
-      let even = even
-    "
+    *paFor="let item of getProducts(); let i = index; let odd = odd; let even = even"
     [class.bg-info]="odd"
     [class.bg-warning]="even"
   >
@@ -65,9 +60,9 @@
     </td>
   </tr>
 </table>
-<paDiscountEditor />
-<paDiscountDisplay />
-<div class="bg-info text-white p-2">
+<!-- <paDiscountEditor />
+<paDiscountDisplay /> -->
+<!-- <div class="bg-info text-white p-2">
   <div>There are {{ 1 | i18nPlural: numberMap }}</div>
   <div>There are {{ 2 | i18nPlural: numberMap }}</div>
   <div>There are {{ 100 | i18nPlural: numberMap }}</div>
@@ -82,4 +77,4 @@
     <td>{{ item.key }}</td>
     <td>{{ item.value | json }}</td>
   </tr>
-</table>
+</table> -->

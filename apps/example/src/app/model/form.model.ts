@@ -1,0 +1,119 @@
+import { FormControl, FormGroup, NgForm, Validators } from '@angular/forms';
+import { LimitValidator } from './limit.validator';
+
+export class ProductFormControl extends FormControl {
+  label: string;
+  modelProperty: string = '';
+  constructor(label: string, property: string, value: any, validator: any) {
+    super(value, validator);
+
+    this.label = label;
+    this.modelProperty = property;
+  }
+
+  getValidationMessages(state: any, thingName?: string): string[] {
+    let thing: string = state.path || thingName;
+    let messages: string[] = [];
+    if (state.errors) {
+      for (let errorName in state.errors) {
+        switch (errorName) {
+          case 'required':
+            messages.push(`You must enter a ${thing}`);
+            break;
+          case 'minlength':
+            messages.push(
+              `A ${thing} must be at least ${state.errors['minlength'].requiredLength}`,
+            );
+            break;
+          case 'pattern':
+            messages.push(`The ${thing} contains illegal characters`);
+            break;
+        }
+      }
+    }
+    return messages;
+  }
+
+  getValidationMessage() {
+    let messages: string[] = [];
+    if (this.errors) {
+      for (let errorName in this.errors) {
+        switch (errorName) {
+          case 'required':
+            messages.push(`You must enter a ${this.label}`);
+            break;
+          case 'minlength':
+            messages.push(
+              `A ${this.label} must be at least ${this.errors['minlength'].requiredLength}`,
+            );
+            break;
+          case 'maxlength':
+            messages.push(
+              `A ${this.label} must be at most ${this.errors['maxlength'].requiredLength}`,
+            );
+            break;
+          case 'pattern':
+            messages.push(`The ${this.label} contains illegal characters`);
+            break;
+          case 'limit':
+            messages.push(
+              `The ${this.label} cannot be more than ${this.errors['limit'].limit}, actual: ${this.errors['limit'].actual}`,
+            );
+            break;
+        }
+      }
+    }
+    return messages;
+  }
+
+  getFormValidationMessages(form: NgForm): string[] {
+    let messages: string[] = [];
+    Object.keys(form.controls).forEach((k) => {
+      this.getValidationMessages(form.controls[k], k).forEach((m) => messages.push(m));
+    });
+    return messages;
+  }
+}
+export class ProductFormGroup extends FormGroup {
+  constructor() {
+    super({
+      name: new ProductFormControl('Name', 'name', '', Validators.required),
+      category: new ProductFormControl(
+        'Category',
+        'category',
+        '',
+        Validators.compose([
+          Validators.required,
+          Validators.minLength(3),
+          Validators.maxLength(9),
+          Validators.pattern('^[a-zA-Z ]+$'),
+        ]),
+      ),
+      price: new ProductFormControl(
+        'Price',
+        'price',
+        0,
+        Validators.compose([
+          Validators.required,
+          LimitValidator.Limit(100),
+          Validators.pattern('^[0-9\.]+$'),
+        ]),
+      ),
+    });
+  }
+
+  get productControls(): ProductFormControl[] {
+    return Object.keys(this.controls).map((key) => this.controls[key] as ProductFormControl);
+  }
+  getValidationMessages(name: string): string[] {
+    const control = this.controls[name] as ProductFormControl;
+    return control.getValidationMessage();
+  }
+  getFormValidationMessages(): string[] {
+    let messages: string[] = [];
+    Object.keys(this.controls).forEach((k) => {
+      this.getValidationMessages(k).forEach((m) => messages.push(m));
+    });
+    return messages;
+  }
+}
