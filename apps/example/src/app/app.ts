@@ -7,9 +7,9 @@ import { PaStructureDirective } from './common/structure.directive';
 import { PaIteratorDirective } from './common/iterator.directive';
 import { PaCellColor } from './common/cellColor.directive';
 import { PaCellColorSwitcher } from './common/cellColorSwitcher.directive';
-import { ProductFormComponent } from './productForm.component';
-import { ProductTableComponent } from './productTable.component';
-import { PaToggleView } from './toggleView.component';
+import { ProductFormComponent } from './components/productForm.component';
+import { ProductTableComponent } from './components/productTable.component';
+import { PaToggleView } from './components/toggleView.component';
 import { PaDisplayValueDirective } from './common/valueDisplay.directive';
 import { ModelModule } from './model';
 // debugger;
@@ -26,6 +26,7 @@ import { ModelModule } from './model';
     // PaCellColor,
     // PaCellColorSwitcher,
     ModelModule,
+    CommonModule,
     ProductFormComponent,
     ProductTableComponent,
     PaToggleView,

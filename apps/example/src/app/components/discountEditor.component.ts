@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { DiscountService } from './common/discount.service';
+import { DiscountService } from '../common/discount.service';
 import { FormsModule } from '@angular/forms';
 
 @Component({

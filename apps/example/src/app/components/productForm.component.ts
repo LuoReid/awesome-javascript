@@ -17,9 +17,9 @@ import {
 import { CommonModule } from '@angular/common';
 import { PaDiscountDisplayComponent } from './discountDisplay.component';
 import { PaDiscountEditorComponent } from './discountEditor.component';
-import { VALUE_SERVICE } from './common/valueDisplay.directive';
-import { PaDisplayValueDirective } from './common/valueDisplay.directive';
-import { ProductFormGroup, Product, Model } from './model';
+import { VALUE_SERVICE } from '../common/valueDisplay.directive';
+import { PaDisplayValueDirective } from '../common/valueDisplay.directive';
+import { ProductFormGroup, Product, Model } from '../model';
 
 @Component({
   selector: 'paProductForm',

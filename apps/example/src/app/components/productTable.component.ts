@@ -1,7 +1,7 @@
 import { Component, Input, QueryList, ViewChildren } from '@angular/core';
-import { Model, Product } from '../app/model';
-import { PaIteratorDirective } from './common/iterator.directive';
-import { PaCellColor } from './common/cellColor.directive';
+import { Model, Product } from '../model';
+import { PaIteratorDirective } from '../common/iterator.directive';
+import { PaCellColor } from '../common/cellColor.directive';
 import {
   CurrencyPipe,
   DatePipe,
@@ -17,15 +17,15 @@ import {
   TitleCasePipe,
   UpperCasePipe,
 } from '@angular/common';
-import { PaAddTaxPipe } from './common/addTax.pipe';
+import { PaAddTaxPipe } from '../common/addTax.pipe';
 import { FormsModule } from '@angular/forms';
-import { PaCategoryFilterPipe } from './common/categoryFilter.pipe';
+import { PaCategoryFilterPipe } from '../common/categoryFilter.pipe';
 import { PaDiscountDisplayComponent } from './discountDisplay.component';
 import { PaDiscountEditorComponent } from './discountEditor.component';
-import { DiscountService } from './common/discount.service';
-import { PaDiscountPipe } from './common/discount.pipe';
-import { PaDiscountAmountDirective } from './common/discountAmount.directive';
-import { LogService } from './common/log.service';
+import { DiscountService } from '../common/discount.service';
+import { PaDiscountPipe } from '../common/discount.pipe';
+import { PaDiscountAmountDirective } from '../common/discountAmount.directive';
+import { LogService } from '../common/log.service';
 
 @Component({
   selector: 'paProductTable',

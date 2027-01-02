@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
-import { Model } from './model';
+import { Model } from '../model';
 
 @Component({
   selector: 'app',
   imports: [],
   template: '<div [class]="getClasses()">Hello, World!</div>',
-  styleUrl: './app.css',
+  styleUrl: './product.component.css',
 })
 export class ProductComponent {
   // model: Model = new Model();
